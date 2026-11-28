@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risto Rätsep — Career Quest</title>
+<meta name="description" content="Playable pixel-art CV of Risto Rätsep: 8 levels, 2010–2026, from a Tallinn tire workshop to manufacturing data architecture.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23D9472B' d='M1 0h14v1H1zM0 1h5v1H0zM11 1h5v1H11zM0 2h3v1H0zM13 2h3v1H13zM0 3h2v1H0zM14 3h2v1H14zM0 4h2v1H0zM14 4h2v1H14zM0 5h2v1H0zM14 5h2v1H14zM0 6h2v1H0zM14 6h2v1H14zM0 7h2v1H0zM14 7h2v1H14zM0 8h2v1H0zM14 8h2v1H14zM0 9h2v1H0zM14 9h2v1H14zM0 10h3v1H0zM13 10h3v1H13zM0 11h3v1H0zM13 11h3v1H13zM0 12h4v1H0zM12 12h4v1H12zM0 13h6v1H0zM10 13h6v1H10zM0 14h1v1H0zM15 14h1v1H15z'/%3E%3Cpath fill='%23E3D3A0' d='M5 1h6v1H5zM3 2h1v1H3zM5 2h8v1H5zM2 3h2v1H2zM5 3h9v1H5zM2 4h1v1H2zM4 4h10v1H4zM7 5h7v1H7zM10 6h3v1H10z'/%3E%3Cpath fill='%23BFA66A' d='M4 2h1v1H4zM4 3h1v1H4zM3 4h1v1H3zM2 5h1v1H2zM6 5h1v1H6zM2 6h1v1H2zM9 6h1v1H9zM13 6h1v1H13zM2 7h1v1H2zM13 7h1v1H13z'/%3E%3Cpath fill='%23F2C9B1' d='M3 5h3v1H3zM3 6h6v1H3zM7 7h2v1H7zM2 8h1v1H2zM13 8h1v1H13zM2 9h2v1H2zM6 9h4v1H6zM12 9h2v1H12zM3 10h10v1H3zM4 11h3v1H4zM9 11h3v1H9zM6 13h4v1H6zM7 14h2v1H7z'/%3E%3Cpath fill='%23214176' d='M3 7h4v1H3zM9 7h4v1H9zM3 8h1v1H3zM6 8h4v1H6zM12 8h1v1H12zM4 9h2v1H4zM10 9h2v1H10z'/%3E%3Cpath fill='%23C5D2E7' d='M4 8h1v1H4zM10 8h1v1H10z'/%3E%3Cpath fill='%231E1C1A' d='M5 8h1v1H5zM11 8h1v1H11z'/%3E%3Cpath fill='%23D8BC94' d='M3 11h1v1H3zM12 11h1v1H12zM4 12h8v1H4z'/%3E%3Cpath fill='%23D49A86' d='M7 11h2v1H7z'/%3E%3Cpath fill='%23A33520' d='M1 14h5v1H1zM10 14h5v1H10zM1 15h6v1H1zM9 15h6v1H9z'/%3E%3Cpath fill='%23F4EFE6' d='M6 14h1v1H6zM9 14h1v1H9zM7 15h2v1H7z'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#F4EFE6; --cream:#E3DED6; --ink:#1E1C1A; --ink2:#5B5A56;
+  --terra:#D9472B; --terra-b:#BB3D25; --terra-d:#A33520; --terra-dd:#822B1A; --mustard:#F2C230; --teal:#2F5DA8; --red:#C84128;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* one clean game window: centred, 16:9, as large as the screen allows without scrolling */
+.app{--g:clamp(16px,3.5vmin,44px);min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:var(--g)}
+.stage{position:relative;flex:none;width:min(100%,calc((100vh - 2*var(--g) - 8px)*16/9));border:2px solid var(--ink);background:#FAEAB7;box-shadow:6px 6px 0 var(--ink);container-type:inline-size}
+@supports (height:100svh){.stage{width:min(100%,calc((100svh - 2*var(--g) - 8px)*16/9))}}
+.screen{position:relative;--ib:clamp(30px,3.1cqw,40px);--gap:clamp(6px,.9cqw,12px);--pad:clamp(44px,6.5cqw,64px)}
+.stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:crisp-edges;image-rendering:pixelated}
+.mark{position:absolute;width:10px;height:10px;border-color:var(--ink);border-style:solid;border-width:0}
+.mark.tl{left:-14px;top:-14px;border-right-width:1px;border-bottom-width:1px}
+.mark.tr{right:-14px;top:-14px;border-left-width:1px;border-bottom-width:1px}
+.mark.bl{left:-14px;bottom:-14px;border-right-width:1px;border-top-width:1px}
+.mark.br{right:-14px;bottom:-14px;border-left-width:1px;border-top-width:1px}
+/* start and level-complete overlay */
+.title{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(244,239,230,.84);padding:calc(var(--ib) + 2*var(--gap)) 5% calc(2*var(--gap))}
+.title.hidden{display:none}
+.title .k{font-size:clamp(10px,1.1cqw,13px);letter-spacing:.12em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--terra-d);font-weight:700}
+.title h2{margin:.3em 0 .2em;font-size:clamp(20px,4.6cqw,52px);letter-spacing:-0.02em;line-height:1}
+.title p{margin:0 0 clamp(8px,1.4cqw,16px);font-size:clamp(11px,1.45cqw,16px);color:var(--ink2);max-width:600px;line-height:1.35}
+.title .role{margin-bottom:.5em;color:var(--ink);font-weight:700}
+.title .keys{margin:clamp(8px,1.2cqw,14px) 0 0;font-size:clamp(10px,1.1cqw,13px);font-variant-numeric:tabular-nums}
+.keys kbd{font:inherit;font-weight:700;border:1px solid var(--ink);padding:0 5px;background:var(--cream)}
+.keys .touch{display:none}
+@media (pointer:coarse){.keys .kb{display:none}.keys .touch{display:inline}}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{font:inherit;font-size:14px;font-weight:700;padding:10px 14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink);line-height:1}
+.btn:hover{background:var(--cream)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+.btn.primary{background:var(--terra-b);color:var(--paper)}
+.btn.primary:hover{background:var(--terra-dd)}
+.btn[aria-pressed="true"]{background:var(--mustard)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.toast{position:absolute;z-index:2;left:50%;bottom:7%;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:clamp(11px,1.3cqw,15px);padding:8px 12px;width:max-content;max-width:88%;opacity:0;transition:opacity .2s;pointer-events:none;line-height:1.35}
+.toast.show{opacity:1}
+.toast b{color:var(--mustard)}
+/* in-window HUD: level, facts and three icons in the top-right corner (the big year stays top-left on the canvas) */
+.hud{position:absolute;z-index:4;top:var(--gap);right:var(--gap);display:flex;align-items:center;gap:calc(var(--gap)*.7);font-size:clamp(10px,1.1cqw,14px);font-variant-numeric:tabular-nums;line-height:1}
+.chip{display:flex;align-items:center;gap:.6em;height:var(--ib);padding:0 .8em;background:rgba(244,239,230,.9);border:2px solid var(--ink);white-space:nowrap}
+.chip b{letter-spacing:.04em}
+.chip .co{color:var(--ink2);max-width:30cqw;overflow:hidden;text-overflow:ellipsis}
+.facts{display:flex;gap:3px}
+.slot{width:clamp(8px,1cqw,13px);height:clamp(8px,1cqw,13px);border:2px solid var(--ink);background:var(--paper)}
+.slot.on{background:var(--terra)}
+/* three pixel hearts after the fact slots; an empty heart keeps only its outline */
+.hearts{display:flex;gap:2px}
+.heart{width:clamp(9px,1.1cqw,14px);height:auto;aspect-ratio:7/6;display:block;shape-rendering:crispEdges}
+.heart .o{fill:var(--ink)}.heart .f{fill:var(--terra)}.heart.off .f{fill:var(--paper)}
+.ibtn{font:inherit;width:var(--ib);height:var(--ib);padding:0;display:grid;place-items:center;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.ibtn svg{width:56%;height:56%;display:block;shape-rendering:crispEdges}
+.ibtn:hover{background:var(--cream)}
+.ibtn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.ibtn:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+.ibtn[aria-pressed="true"],.ibtn[aria-expanded="true"]{background:var(--mustard)}
+#soundBtn[aria-pressed]{background:var(--paper)}#soundBtn:hover{background:var(--cream)}
+#soundBtn[aria-pressed="true"] .off,#soundBtn[aria-pressed="false"] .on{display:none}
+/* touch buttons: inside the window, bottom corners, see-through; hidden while the start/complete overlay is up */
+.pad{position:absolute;z-index:3;bottom:var(--gap);display:none;gap:var(--gap)}
+#padMove{left:var(--gap)}#padJump{right:var(--gap)}
+.pad .btn{width:var(--pad);height:var(--pad);padding:0;font-size:calc(var(--pad)*.38);opacity:.55;box-shadow:2px 2px 0 var(--ink);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pad .btn.held{opacity:1;background:var(--cream)}
+@media (pointer:coarse){.pad{display:flex}.toast{bottom:calc(var(--pad) + 2*var(--gap));max-width:calc(100% - 2*var(--gap))}}
+.title:not(.hidden)~.pad,.title:not(.hidden)~.toast{display:none}
+/* level menu inside the window */
+.lvlmenu{position:absolute;z-index:5;top:var(--gap);right:var(--gap);width:min(520px,calc(100% - 2*var(--gap)));max-height:calc(100% - 2*var(--gap));overflow:auto;display:none;background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:clamp(8px,1.2cqw,14px)}
+.lvlmenu.open{display:block}
+.mhead{display:flex;align-items:center;gap:10px;margin-bottom:clamp(6px,1cqw,12px)}
+.mhead b{font-size:clamp(11px,1.1cqw,13px);letter-spacing:.12em;text-transform:uppercase}
+.mhead span{flex:1;font-size:clamp(11px,1.05cqw,13px);color:var(--ink2);font-variant-numeric:tabular-nums;text-align:right}
+.mhead .ibtn{width:calc(var(--ib) - 4px);height:calc(var(--ib) - 4px)}
+.lvlnav{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(4px,.6cqw,8px)}
+.lvlnav button{font:inherit;font-size:13px;line-height:1.2;padding:6px 4px 7px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;text-align:center;min-width:0}
+.lvlnav button b{display:block}
+.lvlnav button span{display:block;font-size:11px;color:var(--ink2)}
+.lvlnav button em{display:block;font-style:normal;font-size:10px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.lvlnav button:hover{background:var(--cream)}
+.lvlnav button.done{box-shadow:inset 0 -4px 0 var(--terra)}
+.lvlnav button[aria-current="true"]{background:var(--ink);color:var(--paper)}
+.lvlnav button[aria-current="true"] span,.lvlnav button[aria-current="true"] em{color:var(--cream)}
+.lvlnav button:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+/* small windows (phones): shorter labels, tighter overlay */
+@container (max-width:560px){
+  .chip .lw,.chip .co,.title .long,.lvlnav button em{display:none}
+  .chip{gap:.45em;padding:0 .6em}.heart{width:8px}
+  .title .btn{font-size:13px;padding:8px 11px}
+  .title .row{gap:8px}
+}
+@container (max-width:300px){.title .k,.title .keys{display:none}}
+.modal{position:fixed;inset:0;background:rgba(30,28,26,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.open{display:flex}
+.panel{background:var(--paper);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);max-width:680px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:24px}
+.panel h3{margin:0;font-size:26px;letter-spacing:-0.01em;line-height:1.1}
+.panel .sub{margin:4px 0 0;color:var(--ink2);font-size:14px}
+.card-grid{display:grid;grid-template-columns:76px 1fr;gap:0 20px}
+.big{font-size:60px;font-weight:700;color:var(--terra);line-height:.85;font-variant-numeric:tabular-nums;letter-spacing:-0.03em}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--terra-d);font-variant-numeric:tabular-nums}
+.panel ul{margin:14px 0 0;padding-left:18px;line-height:1.5;font-size:15px}
+.panel li{margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:18px 0}
+.stats div{padding:10px 12px;border-left:1px solid var(--ink)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-size:18px;font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
+.stats span{font-size:12px;color:var(--ink2)}
+.next{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin-top:4px}
+#restartBtn,#cardPrint,.run{display:none}
+.last #restartBtn,.last #cardPrint{display:inline-block}
+.run{margin:10px 0 0;font-size:14px;font-weight:700;background:var(--cream);border:1px solid var(--ink);padding:6px 10px;font-variant-numeric:tabular-nums}
+.last .run{display:block}
+.last #nextBtn{display:none}
+.auto-note{display:none;margin-top:12px;font-size:13px;background:var(--cream);border:1px solid var(--ink);padding:6px 10px}
+.auto-note.on{display:block}
+.cv-list{margin:16px 0 0;border-top:2px solid var(--ink)}
+.cv-item{display:grid;grid-template-columns:96px 1fr;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--ink)}
+.cv-item .yr{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px}
+.cv-item .what b{display:block;font-size:15px}
+.cv-item .what span{font-size:14px;color:var(--ink2);line-height:1.45}
+.cv-meta{font-size:14px;line-height:1.6;margin-top:12px}
+.rm-note{display:none;background:var(--cream);border:1px solid var(--ink);padding:8px 10px;font-size:13px;margin-top:12px}
+.rm .rm-note{display:block}
+@media (max-width:560px){
+  .card-grid{grid-template-columns:1fr}
+  .big{font-size:44px;margin-bottom:8px}
+  .cv-item{grid-template-columns:1fr}
+  .stats b{font-size:16px}
+  .stats div{padding:8px 8px}
+  .panel{padding:18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  body *{visibility:hidden}
+  .app{display:none!important}
+  #plain,#plain *{visibility:visible}
+  #plain{position:absolute;inset:0;display:block;background:#fff;padding:0}
+  #plain .panel{box-shadow:none;border:0;max-height:none;max-width:none}
+  .noprint{display:none!important}
+}
+</style>
+</head>
+<body>
+<h1 class="sr">Risto Rätsep · Operations, Data &amp; Business Systems Architect · Career Quest, a playable CV</h1>
+<main class="app">
+  <div class="stage" id="stage">
+    <span class="mark tl" aria-hidden="true"></span><span class="mark tr" aria-hidden="true"></span><span class="mark bl" aria-hidden="true"></span><span class="mark br" aria-hidden="true"></span>
+    <div class="screen">
+      <canvas id="game" width="400" height="225" role="img" aria-label="Pixel-art game. Use the Plain CV button for the same content as text."></canvas>
+      <div class="title" id="title"></div>
+      <div class="pad noprint" id="padMove" aria-label="Touch controls">
+        <button class="btn" id="tl" type="button" aria-label="Move left">&#9664;</button>
+        <button class="btn" id="tr" type="button" aria-label="Move right">&#9654;</button>
+      </div>
+      <div class="pad noprint" id="padJump" aria-label="Touch jump">
+        <button class="btn" id="tj" type="button" aria-label="Jump">&#9650;</button>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+      <div class="hud noprint">
+        <div class="chip" aria-live="polite"><b><span class="lw">Level </span><span id="hudLvl">01</span></b><span class="co" id="hudWhere">Rehvihunt OÜ</span><span class="facts" aria-hidden="true"><span class="slot" id="s0"></span><span class="slot" id="s1"></span><span class="slot" id="s2"></span></span><span class="sr" id="factCount">Facts 0/3</span><span class="hearts" aria-hidden="true"><svg class="heart" id="h0" viewBox="0 0 7 6"><path class="o" d="M1 0h2v1H1zM4 0h2v1H4zM0 1h1v2H0zM3 1h1v1H3zM6 1h1v2H6zM1 3h1v1H1zM5 3h1v1H5zM2 4h1v1H2zM4 4h1v1H4zM3 5h1v1H3z"/><path class="f" d="M1 1h2v1H1zM4 1h2v1H4zM1 2h5v1H1zM2 3h3v1H2zM3 4h1v1H3z"/></svg><svg class="heart" id="h1" viewBox="0 0 7 6"><path class="o" d="M1 0h2v1H1zM4 0h2v1H4zM0 1h1v2H0zM3 1h1v1H3zM6 1h1v2H6zM1 3h1v1H1zM5 3h1v1H5zM2 4h1v1H2zM4 4h1v1H4zM3 5h1v1H3z"/><path class="f" d="M1 1h2v1H1zM4 1h2v1H4zM1 2h5v1H1zM2 3h3v1H2zM3 4h1v1H3z"/></svg><svg class="heart" id="h2" viewBox="0 0 7 6"><path class="o" d="M1 0h2v1H1zM4 0h2v1H4zM0 1h1v2H0zM3 1h1v1H3zM6 1h1v2H6zM1 3h1v1H1zM5 3h1v1H5zM2 4h1v1H2zM4 4h1v1H4zM3 5h1v1H3z"/><path class="f" d="M1 1h2v1H1zM4 1h2v1H4zM1 2h5v1H1zM2 3h3v1H2zM3 4h1v1H3z"/></svg></span><span class="sr" id="heartCount">Hearts 3/3</span></div>
+        <button class="ibtn" id="menuBtn" type="button" data-act="menu" aria-label="Career map: choose a level" title="Career map" aria-expanded="false" aria-controls="lvlmenu"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#D9472B" d="M1 1h6v6H1z"/><path fill="currentColor" d="M9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg></button>
+        <button class="ibtn" id="autoBtn" type="button" aria-label="Auto-walk" title="Auto-walk" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 3h2v1h1v1h1v1h1v1h1v2H6v1H5v1H4v1H3v1H1zM8 3h2v1h1v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v1H8z"/></svg></button>
+        <button class="ibtn" id="plainBtn" type="button" data-act="plain" aria-label="Plain CV (text version)" title="Plain CV"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 1h9l3 3v11H2zM4 3v10h8V5h-2V3z"/><path fill="currentColor" d="M5 6h4v1H5zM5 8h6v1H5zM5 10h6v1H5z"/></svg></button>
+        <button class="ibtn" id="soundBtn" type="button" aria-label="Sound" title="Sound: on" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 6h3V5h1V4h1V3h1V2h2v12H7v-1H6v-1H5v-1H4v-1H1z"/><path class="on" fill="currentColor" d="M11 5h1v1h-1zM12 6h1v4h-1zM11 10h1v1h-1zM13 3h1v1h-1zM14 4h1v8h-1zM13 12h1v1h-1z"/><path class="off" fill="#D9472B" d="M11 5h1v1h-1zM12 6h1v1h-1zM13 7h1v1h-1zM14 8h1v1h-1zM15 9h1v1h-1zM15 5h1v1h-1zM14 6h1v1h-1zM12 8h1v1h-1zM11 9h1v1h-1z"/></svg></button>
+      </div>
+      <div class="lvlmenu noprint" id="lvlmenu" role="dialog" aria-label="Career map">
+        <div class="mhead"><b>Career map</b><span id="navInfo">Jump to any level</span><button class="ibtn" id="menuClose" type="button" data-act="closemenu" aria-label="Close the career map" title="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2h3v1h1v1h1v1h2V4h1V3h1V2h3v3h-1v1h-1v1h-1v2h1v1h1v1h1v3h-3v-1h-1v-1h-1v-1H7v1H6v1H5v1H2v-3h1v-1h1v-1h1V7H4V6H3V5H2z"/></svg></button></div>
+        <nav class="lvlnav" id="lvlnav" aria-label="Choose a level"></nav>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="modal" id="card" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+  <div class="panel">
+    <div class="card-grid">
+      <div class="big" id="cardBig" aria-hidden="true">01</div>
+      <div>
+        <div class="eyebrow" id="cardEyebrow">Milestone</div>
+        <h3 id="cardTitle">Rehvihunt OÜ</h3>
+        <p class="sub" id="cardSub"></p>
+        <p class="sub" id="cardFound"></p>
+        <p class="run" id="cardRun"></p>
+        <ul id="cardList"></ul>
+        <div class="stats" id="cardStats"></div>
+        <div class="next">
+          <span id="cardNext"></span>
+          <button class="btn primary" id="nextBtn" data-act="next">Next level</button>
+          <button class="btn primary" id="restartBtn" data-act="restart">Play from the start</button>
+        </div>
+        <div class="auto-note" id="autoNote" role="status"></div>
+        <div class="row" style="justify-content:flex-start;margin-top:16px">
+          <button class="btn" id="replayBtn" data-act="replay">Replay level</button>
+          <button class="btn" id="cardPlain" data-act="plain">Plain CV</button>
+          <button class="btn" id="cardPrint" data-act="print">Print CV</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="plain" role="dialog" aria-modal="true" aria-labelledby="plainTitle">
+  <div class="panel">
+    <div class="eyebrow">Plain CV</div>
+    <h3 id="plainTitle">Risto Rätsep</h3>
+    <p class="sub">Operations, Data &amp; Business Systems Architect · Tallinn, Estonia · Estonian citizen (EU)</p>
+    <div class="rm-note">Animation is off because your device asks for reduced motion. The same content is below; you can still play the levels.</div>
+    <div class="cv-list">
+      <div class="cv-item"><div class="yr">2025–2026</div><div class="what"><b>Oura Health Oy · Operations Program Coordinator</b><span>Agency fixed-term contract via Barona Eesti OÜ, Aug 2025 – Jul 2026. Manufacturing data and process architecture: 37-step assembly line, 7+ equipment vendors, two-stage ETL hub across 20+ workstations.</span></div></div>
+      <div class="cv-item"><div class="yr">2025</div><div class="what"><b>Windak OÜ · ERP Specialist &amp; Operations Strategist</b><span>May – Aug 2025 (3 months). Monitor G5 key user; 27-page Quote-to-Cash diagnosis and 24-month TOC/Lean roadmap.</span></div></div>
+      <div class="cv-item"><div class="yr">2022–2024</div><div class="what"><b>Forecr OÜ · Odoo ERP Implementation Lead</b><span>Independent consulting. Warehouse and Quote-to-Cash live in ~1–2 months for under €5,000; the company reached €5.38M revenue and €1.32M net profit in 2024.</span></div></div>
+      <div class="cv-item"><div class="yr">2019–2024</div><div class="what"><b>ARTESYN Biosolutions / Repligen Estonia OÜ · Process Engineer / Production Systems &amp; Master-Data Lead</b><span>Nov 2019 – Jul 2024, continuous. Odoo, SolidWorks PDM, BOM/ECO governance; factory-side owner of master data and UAT in the Odoo → SAP transition.</span></div></div>
+      <div class="cv-item"><div class="yr">2018–2019</div><div class="what"><b>Palmse Mehaanikakoda OÜ · Warehouse Manager</b><span>Sep 2018 – Nov 2019. Rack and zone addressing in a ~€30M export plant with 0–1 support staff.</span></div></div>
+      <div class="cv-item"><div class="yr">2015–2017</div><div class="what"><b>Polyfur OÜ · Production Manager</b><span>2015 – Nov 2017. Low-cost MES: physical inventory from 1 week to 15 minutes; peak capacity up to ~8×.</span></div></div>
+      <div class="cv-item"><div class="yr">2010–2015</div><div class="what"><b>Rehvihunt OÜ · Co-founder &amp; CEO</b><span>Tire workshop, tire hotel and retail; online booking and rack-tracking logic; sold the stake cleanly in 2015.</span></div></div>
+      <div class="cv-item"><div class="yr">2026</div><div class="what"><b>Independent AI projects · secondary</b><span>Governed multi-agent workflow harness with independent verification and hard cost locks.</span></div></div>
+    </div>
+    <div class="cv-meta">
+      <b>Education:</b> Business Administration studies (unfinished degree) · TalTech<br>
+      <b>Languages:</b> Estonian (native) · English (professional working proficiency)<br>
+      <b>Contact:</b> linkedin.com/in/risto-ratsep · ristoratsep@gmail.com
+    </div>
+    <div class="row noprint" style="justify-content:flex-start;margin-top:16px">
+      <button class="btn primary" id="plainClose" data-act="closeplain">Back to the game</button>
+      <button class="btn" id="printBtn" data-act="print">Print / save PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- constants and helpers ---------- */
+var W=400,H=225,GROUND=185,FB=GROUND-8,WORLD=1280,FLAG_X=1090,RX0=40,RX1=1050,GX=1124,GW=128;
+var FAR_W=Math.ceil((WORLD-W)*0.2)+W, MID_W=Math.ceil((WORLD-W)*0.45)+W;
+var cv=document.getElementById('game'),ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;
+var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var K={ink:'#1E1C1A',ink2:'#4B4948',paper:'#F4EFE6',cream:'#E3DED6',terra:'#D9472B',terraD:'#A33520',mustard:'#F2C230',mustardD:'#B69224',
+  teal:'#2F5DA8',tealD:'#214176',wood:'#A98822',woodD:'#6D5716',red:'#C84128',steel:'#BCBBB8',steelD:'#8C8A85',steelL:'#E2E2E0',
+  skin:'#F2C9B1',mouth:'#D49A86',jeans:'#264A86',jeansD:'#1A335C',card:'#C29B26',cardD:'#9B7C1F',tape:'#FAE7AC',grey:'#BAB9B6',
+  glass:'#ACBEDC',glassD:'#8DA6CF',lit:'#F5D164',blue:'#5D81BB',blueD:'#2B569B',foam:'#FBEAB9',foamD:'#F5D164',green:'#829ECB'};
+function $(id){return document.getElementById(id);}
+function mk(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;var g=c.getContext('2d');g.imageSmoothingEnabled=false;return [c,g];}
+function px(g,x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h);}
+function box(g,x,y,w,h,c,cd){px(g,x,y,w,h,c);px(g,x,y+h-1,w,1,cd);px(g,x+w-1,y,1,h,cd);}
+function rng(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};}
+function tri(v,d){var m=v%(2*d);return m<d?m:2*d-m;}
+function line(g,x0,y0,x1,y1,t,col){var n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));for(var i=0;i<=n;i++)px(g,Math.round(x0+(x1-x0)*i/n),Math.round(y0+(y1-y0)*i/n),t,t,col);}
+function disc(g,cx,cy,r,col){for(var y=-r;y<=r;y++){var hw=Math.round(Math.sqrt(r*r-y*y));px(g,cx-hw,cy+y,hw*2,1,col);}}
+function Y(a,b){var o=[];for(var y=a;y<=b;y++)o.push([String(y),String(y)]);return o;}
+
+/* 3x5 pixel font */
+var FONT={A:['010','101','111','101','101'],B:['110','101','110','101','110'],C:['011','100','100','100','011'],D:['110','101','101','101','110'],
+  E:['111','100','110','100','111'],F:['111','100','110','100','100'],G:['011','100','101','101','011'],H:['101','101','111','101','101'],
+  I:['111','010','010','010','111'],J:['001','001','001','101','010'],K:['101','101','110','101','101'],L:['100','100','100','100','111'],
+  M:['101','111','101','101','101'],N:['110','101','101','101','101'],O:['010','101','101','101','010'],P:['110','101','110','100','100'],
+  Q:['010','101','101','110','011'],R:['110','101','110','101','101'],S:['011','100','010','001','110'],T:['111','010','010','010','010'],
+  U:['101','101','101','101','111'],V:['101','101','101','101','010'],W:['101','101','101','111','101'],X:['101','101','010','101','101'],
+  Y:['101','101','010','010','010'],Z:['111','001','010','100','111'],
+  '0':['111','101','101','101','111'],'1':['010','110','010','010','111'],'2':['111','001','111','100','111'],'3':['111','001','011','001','111'],
+  '4':['101','101','111','001','001'],'5':['111','100','111','001','111'],'6':['111','100','111','101','111'],'7':['111','001','010','010','010'],
+  '8':['111','101','111','101','111'],'9':['111','101','111','001','111'],'-':['000','000','111','000','000'],'.':['000','000','000','000','010'],
+  '/':['001','001','010','100','100'],'>':['100','010','001','010','100'],'<':['001','010','100','010','001'],':':['000','010','000','010','000'],
+  '+':['000','010','111','010','000'],'€':['011','100','111','100','011'],'?':['111','001','011','000','010'],'!':['010','010','010','000','010'],
+  '=':['000','111','000','111','000'],'#':['101','111','101','111','101']};
+function text(g,s,x,y,col,sc){sc=sc||1;g.fillStyle=col;for(var i=0;i<s.length;i++){var f=FONT[s[i]];if(!f)continue;
+  for(var r=0;r<5;r++)for(var c=0;c<3;c++)if(f[r][c]==='1')g.fillRect(x+(i*4+c)*sc,y+r*sc,sc,sc);}}
+function tw(s){return s.length*4-1;}
+
+/* fact icons: 9x9 bitmaps, pre-rendered with a paper halo so they read on any sky */
+var IPAL={k:'#1E1C1A',w:'#F4EFE6',t:'#D9472B',m:'#F2C230',M:'#B69224',e:'#2F5DA8',g:'#4B4948',c:'#C29B26',C:'#9B7C1F',y:'#FAE7AC',b:'#5D81BB'};
+var IBM={
+  tire:["..kkkkk..",".kkkkkkk.","kkkmmmkkk","kkmmkmmkk","kkmkkkmkk","kkmmkmmkk","kkkmmmkkk",".kkkkkkk.","..kkkkk.."],
+  cal:[".k.....k.","kkkkkkkkk","ktttttttk","kwwwwwwwk","kwgwgwgwk","kwwwwwwwk","kwgwgwtwk","kwwwwwwwk","kkkkkkkkk"],
+  coin:["..MMMMM..",".MmmmmmM.","MmmMMMmmM","MmmMmmmmM","MmMMMmmmM","MmmMmmmmM","MmmMMMmmM",".MmmmmmM.","..MMMMM.."],
+  scan:["kkkkkkkkk","kwwwwwwwk","kkwkkwkwk","kkwkkwkwk","ttttttttt","kkwkkwkwk","kkwkkwkwk","kwwwwwwwk","kkkkkkkkk"],
+  clock:["...kkk...","....k....","..kkkkk..",".kwwkwwk.","kwwwkwwwk","kwwwkkwwk","kwwwwwwwk",".kwwwwwk.","..kkkkk.."],
+  gear:["e..eee..e",".eeeeeee.",".eeeeeee.","eeewwweee","eeewkweee","eeewwweee",".eeeeeee.",".eeeeeee.","e..eee..e"],
+  rack:["e.......e","eeeeeeeee","e.tt.mm.e","e.tt.mm.e","eeeeeeeee","e.mm.tt.e","e.mm.tt.e","eeeeeeeee","e.......e"],
+  mag:[".kkkk....","kwwwwk...","kwttwk...","kwttwk...","kwwwwk...",".kkkkk...","....kkk..",".....kkk.","......kk."],
+  warn:["....k....","...kmk...","...kmk...","..kmkmk..","..kmkmk..",".kmmkmmk.",".kmmmmmk.","kmmmkmmmk","kkkkkkkkk"],
+  db:[".kkkkkkk.","keeeeeeek","kkeeeeekk","keeeeeeek","kkeeeeekk","keeeeeeek","kkeeeeekk","keeeeeeek",".kkkkkkk."],
+  doc:["kkkkkk...","kwwwwkk..","kwkkwwkk.","kwwwwwwk.","kwkkkkwk.","kwwwwwwk.","kwkkkkwk.","kwwwwwwk.","kkkkkkkk."],
+  swap:[".........","kkk...kkk","kek...kmk","kek..tkmk","kektttkmk","kek..tkmk","kek...kmk","kkk...kkk","........."],
+  box:["kkkkkkkkk","kccccyck.","kccccycck","kkkkkkkkk","kccccccck","kccccccck","kcwwwccck","kccccccck","kkkkkkkkk"],
+  globe:["..kkkkk..",".keeweek.","keewweeek","keeeweewk","kweeeeeek","keeewweek","keeeweeek",".keeeeek.","..kkkkk.."],
+  gantt:["kkkkkkkkk","kwwwwwwwk","kttttwwwk","kwwmmmmwk","kwwwweeek","kwwwwwwwk","kkkkkkkkk","...k.k...","..k...k.."],
+  blue:["bbbbbbbbb","bwwwwwbbb","bwbbbwbbb","bwbbbwwwb","bwwwwwbwb","bbbwbbbwb","bbbwwwwwb","bbbbbbbbb","........."],
+  line:[".........",".........",".mm..tt..",".mm..tt..","kkkkkkkkk","kgkgkgkgk","kkkkkkkkk",".k.....k.",".k.....k."],
+  robot:["....t....","....k....",".kkkkkkk.",".kwwwwwk.",".kwewewk.",".kwwwwwk.",".kkkkkkk.","..kwwwk..","..k...k.."],
+  lock:["...kkk...","..k...k..","..k...k..",".kkkkkkk.",".kmmmmmk.",".kmmkmmk.",".kmmkmmk.",".kmmmmmk.",".kkkkkkk."]
+};
+var ICN={};
+Object.keys(IBM).forEach(function(k){var t=mk(11,11),g=t[1],b=IBM[k];
+  [[-1,0],[1,0],[0,-1],[0,1]].forEach(function(d){for(var y=0;y<9;y++)for(var x=0;x<9;x++)if(b[y][x]!=='.')px(g,x+1+d[0],y+1+d[1],1,1,'#F4EFE6');});
+  for(var y=0;y<9;y++)for(var x=0;x<9;x++){var c=b[y][x];if(c!=='.')px(g,x+1,y+1,1,1,IPAL[c]);}
+  ICN[k]=t[0];});
+
+/* ---------- shared scenery builders ---------- */
+function tire(g,x,y){px(g,x+1,y,12,6,K.ink);px(g,x,y+1,14,4,K.ink);px(g,x+2,y+1,10,1,K.ink2);px(g,x+2,y+4,10,1,K.ink2);px(g,x+5,y+2,4,2,K.ink2);}
+/* far layers stand on the far base line FB (8 px above the road); sizes are drawn for the 400x225 window */
+function farCity(g,r,p,spire,lit){var x=0;
+  while(x<FAR_W){var w=12+Math.floor(r()*13),h=20+Math.floor(r()*33),b=FB,c=r()<0.5?p.far[0]:p.far[1];
+    px(g,x,b-h,w,h,c);
+    if(r()<spire){var cx=x+Math.floor(w/2);for(var i=0;i<12;i++){var ww=Math.max(1,Math.floor((12-i)/2.4));px(g,cx-ww,b-h-i,ww*2,1,p.far[1]);}}
+    for(var wy=b-h+4;wy<b-4;wy+=6)for(var wx=x+2;wx<x+w-2;wx+=4)if(r()<0.5)px(g,wx,wy,1,2,(lit&&r()<0.75)?K.lit:p.fw);
+    x+=w+2+Math.floor(r()*7);}
+  px(g,0,FB,FAR_W,8,p.far[1]);}
+function farSaw(g,r,p,L){var x=0;
+  while(x<FAR_W){var n=3+Math.floor(r()*4),h=18+Math.floor(r()*18),b=FB,c=r()<0.5?p.far[0]:p.far[1],w=n*10;
+    px(g,x,b-h,w,h,c);
+    for(var k=0;k<n;k++){for(var i=0;i<8;i++)px(g,x+k*10,b-h-8+i,i+2,1,c);px(g,x+k*10,b-h-8,1,8,p.fw);}
+    if(r()<0.55){var cx=x+w-7;px(g,cx,b-h-30,3,30,p.far[1]);px(g,cx-1,b-h-31,5,2,p.fw);L.chim.push({x:cx+1,y:b-h-33,f:0.2});}
+    for(var wx=x+2;wx<x+w-2;wx+=6)px(g,wx,b-h+6,3,2,p.fw);
+    x+=w+4+Math.floor(r()*10);}
+  px(g,0,FB,FAR_W,8,p.far[1]);}
+function farHills(g,r,p){
+  for(var x=0;x<FAR_W;x++){var h=Math.round(35+Math.sin(x/46)*11+Math.sin(x/16+1)*5);px(g,x,FB-h,1,h+8,p.far[0]);
+    var h2=Math.round(18+Math.sin(x/29+2)*8+Math.sin(x/9)*2);px(g,x,FB-h2,1,h2+8,p.far[1]);}
+  for(var i=0;i<7;i++){var hx=16+Math.floor(r()*(FAR_W-40)),hy=FB-2;px(g,hx,hy-6,9,6,p.fw);px(g,hx-1,hy-8,11,2,K.terraD);px(g,hx+3,hy-4,2,2,K.woodD);}}
+function farTanks(g,r,p){var x=0;
+  while(x<FAR_W){if(r()<0.5){var w=25+Math.floor(r()*27),h=18+Math.floor(r()*20);px(g,x,FB-h,w,h,p.far[0]);
+      for(var wx=x+3;wx<x+w-3;wx+=5)px(g,wx,FB-h+4,3,2,p.fw);x+=w+2;}
+    else{var tw_=10+Math.floor(r()*8),th=25+Math.floor(r()*22);px(g,x,FB-th,tw_,th,p.far[1]);px(g,x+1,FB-th-1,tw_-2,1,p.far[1]);
+      px(g,x+2,FB-th,1,th,p.fw);if(r()<0.5)px(g,x+tw_,FB-th+10,10,1,p.fw);x+=tw_+3;}}
+  px(g,0,FB,FAR_W,8,p.far[1]);}
+function farTowers(g,r,p,lit){var x=0;
+  while(x<FAR_W){var w=15+Math.floor(r()*17),h=25+Math.floor(r()*60),c=r()<0.5?p.far[0]:p.far[1];
+    px(g,x,FB-h,w,h,c);if(r()<0.3)px(g,x+Math.floor(w/2),FB-h-8,1,8,c);
+    for(var wy=FB-h+3;wy<FB-4;wy+=4)for(var wx=x+2;wx<x+w-2;wx+=3)if(!lit||r()<0.45)px(g,wx,wy,2,1,lit?K.lit:p.fw);
+    x+=w+1+Math.floor(r()*6);}
+  px(g,0,FB,FAR_W,8,p.far[1]);}
+function midTrees(g,r,p,kind){var x=4;
+  while(x<MID_W){var b=GROUND,pine=kind==='pine'||(kind==='mix'&&r()<0.5);
+    if(pine){var h=22+Math.floor(r()*20);px(g,x+4,b-5,2,5,p.trunk||K.woodD);
+      for(var i=0;i<h;i++){var ww=1+Math.floor(i*0.4),y=b-5-h+i;px(g,x+5-ww,y,ww,1,p.mid[0]);px(g,x+5,y,ww,1,p.mid[1]);}}
+    else{var rr=7+Math.floor(r()*5);px(g,x+rr-1,b-10,2,10,p.trunk||K.woodD);
+      for(var yy=-rr;yy<=rr;yy++){var hw=Math.round(Math.sqrt(rr*rr-yy*yy));px(g,x+rr-hw,b-10-rr+yy,hw,1,p.mid[0]);px(g,x+rr,b-10-rr+yy,hw,1,p.mid[1]);}}
+    x+=17+Math.floor(r()*28);}}
+function midTanks(g,r,p){var x=10;
+  while(x<MID_W){var w=17+Math.floor(r()*10),h=38+Math.floor(r()*25),b=GROUND;
+    px(g,x,b-h,w,h,p.mid[0]);px(g,x+2,b-h,2,h,p.mid[2]);px(g,x+w-3,b-h,2,h,p.mid[1]);
+    for(var i=0;i<3;i++)px(g,x+1+i,b-h-1-i,w-2-2*i,1,p.mid[0]);
+    px(g,x-2,b-h+12,w+4,1,p.mid[1]);
+    x+=w+22+Math.floor(r()*38);}}
+function bunting(g,x0,x1,y,sag){var cols=[K.terra,K.mustard,K.teal,K.paper],i=0;
+  for(var x=x0;x<=x1;x++){var t=(x-x0)/(x1-x0),yy=y+Math.round(Math.sin(t*Math.PI)*sag);px(g,x,yy,1,1,K.ink2);
+    if((x-x0)%6===3){var c=cols[i++%4];px(g,x-1,yy+1,3,2,c);px(g,x,yy+3,1,1,c);}}}
+function signPost(g,cx,lines,bg,fg){var w=0;lines.forEach(function(s){w=Math.max(w,tw(s));});w+=8;
+  var h=lines.length*7+3,x=Math.round(cx-w/2),y=GROUND-24-h;
+  px(g,x+3,y+h,2,GROUND-y-h,K.woodD);px(g,x+w-5,y+h,2,GROUND-y-h,K.woodD);px(g,x,y,w,h,bg);
+  lines.forEach(function(s,i){text(g,s,x+Math.round((w-tw(s))/2),y+3+i*7,fg);});}
+function endHall(g,L,o){var top=GROUND-(o.h||62);
+  px(g,GX,top,GW,GROUND-top,o.wall);
+  if(o.siding)for(var wy=top+6;wy<GROUND;wy+=7)px(g,GX,wy,GW,1,o.wallD);
+  if(o.stripe)px(g,GX,top+20,GW,3,o.stripe);
+  if(o.saw){for(var k=0;k<8;k++){for(var i=0;i<8;i++)px(g,GX+k*16,top-8+i,2+i*2,1,o.roof);px(g,GX+k*16,top-8,1,8,K.glass);}px(g,GX-2,top-1,GW+4,2,o.roofD);}
+  else{px(g,GX-4,top-8,GW+8,8,o.roof);px(g,GX-4,top-1,GW+8,1,o.roofD);px(g,GX,top-10,GW,2,o.roofD);}
+  bunting(g,GX,GX+GW,top-24,5);px(g,GX,top-26,1,18,K.ink2);px(g,GX+GW-1,top-26,1,18,K.ink2);
+  if(o.chim){px(g,GX+GW-28,top-28,7,20,o.roofD);px(g,GX+GW-29,top-30,9,2,K.ink2);L.chim.push({x:GX+GW-26,y:top-33,f:1});}
+  var d=o.door;
+  if(d==='garage')[GX+10,GX+72].forEach(function(dx){px(g,dx,GROUND-40,46,40,K.teal);for(var ly=GROUND-36;ly<GROUND;ly+=4)px(g,dx,ly,46,1,K.tealD);px(g,dx-2,GROUND-42,50,2,K.ink);});
+  if(d==='roll'){px(g,GX+14,GROUND-42,60,42,o.doorC||K.steel);for(var l2=GROUND-40;l2<GROUND;l2+=3)px(g,GX+14,l2,60,1,K.steelD);px(g,GX+12,GROUND-44,64,2,K.ink);
+    px(g,GX+92,GROUND-26,16,26,K.teal);px(g,GX+104,GROUND-14,2,2,K.mustard);}
+  if(d==='dock')[GX+12,GX+70].forEach(function(dx){px(g,dx,GROUND-40,44,34,'#3B3A38');for(var l3=GROUND-37;l3<GROUND-6;l3+=4)px(g,dx,l3,44,1,'#4B4948');
+    px(g,dx-2,GROUND-42,48,2,K.ink);px(g,dx-4,GROUND-6,52,6,K.ink2);px(g,dx,GROUND-6,4,4,K.ink);px(g,dx+40,GROUND-6,4,4,K.ink);});
+  if(d==='glass'){for(var x2=GX+8;x2<GX+GW-8;x2+=14){px(g,x2,top+26,12,GROUND-top-26,o.glassC||K.glass);px(g,x2,top+26,12,1,o.glassD||K.glassD);px(g,x2+2,top+30,2,10,o.glassH||'#D3DDED');}
+    px(g,GX+GW/2-9,GROUND-28,18,28,o.doorC||K.tealD);px(g,GX+GW/2-1,GROUND-28,2,28,K.ink2);}
+  var sw=tw(o.sign)+12,sx=GX+Math.round((GW-sw)/2),sh=o.sub?14:11;
+  px(g,sx,top+4,sw,sh,o.signBg||K.ink);text(g,o.sign,sx+6,top+7,o.signFg||K.cream);
+  if(o.sub)text(g,o.sub,GX+Math.round((GW-tw(o.sub))/2),top+13,K.mustard);}
+
+/* stack units (14x6) and platforms */
+var UNIT={
+  tires:function(g,x,y){tire(g,x,y);},
+  foam:function(g,x,y){px(g,x,y,14,6,K.foam);px(g,x,y,14,1,'#FBEDC3');px(g,x,y+5,14,1,K.foamD);px(g,x+13,y,1,6,'#C6C2BA');px(g,x+3,y+2,1,1,'#C6C2BA');px(g,x+8,y+3,1,1,'#C6C2BA');px(g,x+11,y+1,1,1,'#C6C2BA');},
+  crate:function(g,x,y){px(g,x,y,14,6,K.wood);px(g,x,y,14,1,'#BD9725');px(g,x,y+5,14,1,K.woodD);px(g,x,y,1,6,K.woodD);px(g,x+13,y,1,6,K.woodD);for(var i=0;i<4;i++)px(g,x+2+i*3,y+1+i,2,1,K.woodD);},
+  steel:function(g,x,y){px(g,x,y,14,6,K.steel);px(g,x,y,14,1,K.steelL);px(g,x,y+5,14,1,K.steelD);px(g,x+13,y,1,6,K.steelD);px(g,x+5,y+2,4,2,K.steelD);px(g,x+6,y+2,2,1,K.teal);},
+  parcel:function(g,x,y){px(g,x,y,14,6,K.card);px(g,x+6,y,2,6,K.tape);px(g,x,y+5,14,1,K.cardD);px(g,x+13,y,1,6,K.cardD);px(g,x+2,y+2,3,2,K.paper);},
+  reel:function(g,x,y){px(g,x,y,2,6,K.wood);px(g,x+12,y,2,6,K.wood);px(g,x+2,y+1,10,4,K.terra);px(g,x+2,y+2,10,1,K.terraD);px(g,x+2,y+4,10,1,K.terraD);px(g,x,y+5,14,1,K.woodD);},
+  tote:function(g,x,y){px(g,x,y,14,6,'#446DB1');px(g,x,y,14,1,'#829ECB');px(g,x+5,y+2,4,1,'#284F8F');px(g,x,y+5,14,1,'#284F8F');},
+  server:function(g,x,y){px(g,x,y,14,6,'#353433');px(g,x,y,14,1,'#4B4948');px(g,x+2,y+2,6,1,'#5B5958');px(g,x+10,y+2,1,1,'#97AED4');px(g,x+12,y+2,1,1,K.mustard);}
+};
+var PLAT={
+  pallet:function(g,s){px(g,s.x,s.y,s.w,2,K.wood);px(g,s.x,s.y+2,s.w,1,K.woodD);px(g,s.x,s.y+3,s.w,2,K.wood);for(var lx=s.x+2;lx<s.x+s.w;lx+=22)px(g,lx,s.y+5,3,GROUND-s.y-5,K.woodD);},
+  rack:function(g,s){for(var rx=s.x;rx<=s.x+s.w-2;rx+=s.w-2)px(g,rx,s.y,2,GROUND-s.y,K.tealD);
+    px(g,s.x,s.y,s.w,2,K.teal);px(g,s.x,s.y+2,s.w,1,K.tealD);px(g,s.x,s.y+19,s.w,2,K.teal);
+    for(var tx=s.x+4;tx<s.x+s.w-14;tx+=17){tire(g,tx,s.y+13);tire(g,tx,s.y+31);}px(g,s.x,s.y+37,s.w,2,K.teal);},
+  table:function(g,s){px(g,s.x,s.y,s.w,3,K.steel);px(g,s.x,s.y,s.w,1,K.steelL);px(g,s.x,s.y+3,s.w,1,K.steelD);
+    [s.x+3,s.x+s.w-6].forEach(function(lx){px(g,lx,s.y+4,3,GROUND-s.y-4,K.steelD);});px(g,s.x+3,s.y+18,s.w-6,2,K.steelD);
+    px(g,s.x+12,GROUND-12,24,12,K.foam);px(g,s.x+12,GROUND-12,24,1,'#FBEDC3');px(g,s.x+40,GROUND-8,18,8,'#F6D46E');px(g,s.x+40,GROUND-8,18,1,'#F9E29E');},
+  mezz:function(g,s){px(g,s.x,s.y-8,s.w,1,K.mustard);for(var x2=s.x;x2<s.x+s.w;x2+=8)px(g,x2,s.y-8,1,8,K.mustardD);
+    px(g,s.x,s.y,s.w,3,K.teal);px(g,s.x,s.y+3,s.w,1,K.tealD);
+    for(var x=s.x+2;x<s.x+s.w;x+=24)px(g,x,s.y+4,2,GROUND-s.y-4,K.tealD);
+    px(g,s.x+30,GROUND-11,16,11,K.ink2);px(g,s.x+32,GROUND-9,12,2,K.paper);px(g,s.x+33,GROUND-5,10,1,K.mustard);},
+  shelf:function(g,s){var mid=s.y+Math.floor((GROUND-s.y)/2);
+    [s.x,s.x+s.w-3].forEach(function(ux){px(g,ux,s.y,3,GROUND-s.y,K.blue);px(g,ux+2,s.y,1,GROUND-s.y,K.blueD);});
+    px(g,s.x,s.y,s.w,3,K.terra);px(g,s.x,s.y+3,s.w,1,K.terraD);px(g,s.x,mid,s.w,2,K.terra);px(g,s.x,mid+2,s.w,1,K.terraD);
+    px(g,s.x+5,s.y+5,19,7,K.paper);text(g,s.a||'A-01',s.x+7,s.y+6,K.ink);
+    for(var bx=s.x+28;bx<s.x+s.w-14;bx+=17){box(g,bx,mid-9,14,9,K.card,K.cardD);px(g,bx+5,mid-9,3,9,K.tape);}
+    for(var bx2=s.x+6;bx2<s.x+s.w-14;bx2+=18)box(g,bx2,GROUND-8,13,8,K.wood,K.woodD);},
+  skid:function(g,s){px(g,s.x,s.y,s.w,2,K.steelL);px(g,s.x,s.y+2,s.w,1,K.steelD);
+    [s.x+1,s.x+s.w-4].forEach(function(lx){px(g,lx,s.y+3,3,GROUND-s.y-3,K.steel);px(g,lx+2,s.y+3,1,GROUND-s.y-3,K.steelD);});
+    px(g,s.x,GROUND-3,s.w,3,K.steelD);px(g,s.x+5,s.y+9,s.w-10,3,K.steel);px(g,s.x+5,s.y+9,s.w-10,1,K.steelL);
+    px(g,s.x+16,s.y+12,3,GROUND-s.y-15,K.steel);px(g,s.x+16,s.y+12,1,GROUND-s.y-15,K.steelL);
+    px(g,s.x+26,s.y+5,5,1,K.red);px(g,s.x+28,s.y+5,1,4,K.red);
+    px(g,s.x+40,s.y+8,14,GROUND-s.y-11,K.steelL);px(g,s.x+40,s.y+8,14,1,K.paper);px(g,s.x+52,s.y+8,2,GROUND-s.y-11,K.steel);px(g,s.x+44,s.y+14,5,2,K.tealD);},
+  bridge:function(g,s){for(var x=s.x+4;x<s.x+s.w;x+=30){px(g,x,s.y,3,GROUND-s.y,K.steelD);px(g,x+1,s.y,1,GROUND-s.y,K.steel);px(g,x-3,GROUND-2,9,2,K.steelD);}
+    px(g,s.x,s.y,s.w,2,K.steelD);px(g,s.x,s.y+3,s.w,3,K.steel);px(g,s.x,s.y+3,s.w,1,K.steelL);
+    px(g,s.x,s.y+7,s.w,3,K.teal);px(g,s.x,s.y+7,s.w,1,'#7896C6');px(g,s.x,s.y+11,s.w,2,K.mustardD);},
+  bench:function(g,s){px(g,s.x,s.y,s.w,3,K.wood);px(g,s.x,s.y,s.w,1,'#BD9725');px(g,s.x,s.y+3,s.w,1,K.woodD);
+    [s.x+2,s.x+s.w-5].forEach(function(lx){px(g,lx,s.y+4,3,GROUND-s.y-4,K.woodD);});px(g,s.x+2,s.y+18,s.w-4,2,K.woodD);
+    for(var bx=s.x+8;bx<s.x+s.w-12;bx+=16){px(g,bx,s.y+10,12,8,'#353433');px(g,bx,s.y+10,12,1,'#4B4948');px(g,bx+9,s.y+13,1,1,'#97AED4');}
+    px(g,s.x+10,GROUND-6,22,6,'#1F3C6D');px(g,s.x+12,GROUND-5,4,2,K.mustard);px(g,s.x+20,GROUND-4,8,1,K.steelL);px(g,s.x+18,GROUND-6,1,6,'#182E54');},
+  office:function(g,s){[s.x,s.x+s.w-2].forEach(function(ux){px(g,ux,s.y,2,GROUND-s.y,K.steelD);});
+    px(g,s.x,s.y,s.w,3,K.steel);px(g,s.x,s.y,s.w,1,K.steelL);px(g,s.x,s.y+3,s.w,1,K.steelD);
+    var m=s.y+19;px(g,s.x,m,s.w,2,K.steel);px(g,s.x,m+2,s.w,1,K.steelD);
+    for(var bx=s.x+4;bx<s.x+s.w-14;bx+=16)UNIT.parcel(g,bx,m-6);for(var b2=s.x+6;b2<s.x+s.w-14;b2+=18)UNIT.parcel(g,b2,GROUND-6);},
+  machine:function(g,s){px(g,s.x,s.y,s.w,GROUND-s.y,'#E2E2E0');px(g,s.x+s.w-2,s.y,2,GROUND-s.y,'#C9C9C8');px(g,s.x,s.y,s.w,2,K.blue);px(g,s.x,s.y+2,s.w,1,K.blueD);
+    px(g,s.x,GROUND-4,s.w,4,K.ink2);px(g,s.x+4,s.y+7,18,12,K.ink2);px(g,s.x+6,s.y+9,14,8,'#23467E');px(g,s.x+7,s.y+10,8,1,'#C5D2E7');px(g,s.x+7,s.y+12,5,1,'#C5D2E7');
+    px(g,s.x+28,s.y+6,34,GROUND-s.y-11,'#3B3A38');px(g,s.x+s.w-10,s.y+8,4,4,K.red);px(g,s.x+s.w-10,s.y+16,4,2,K.mustard);},
+  walkway:function(g,s){px(g,s.x,s.y-9,s.w,1,K.mustard);px(g,s.x,s.y-5,s.w,1,K.mustardD);for(var x2=s.x;x2<s.x+s.w;x2+=10)px(g,x2,s.y-9,1,9,K.mustardD);
+    px(g,s.x,s.y,s.w,3,K.ink2);px(g,s.x,s.y,s.w,1,'#6D6B6A');for(var x=s.x+2;x<s.x+s.w;x+=26)px(g,x,s.y+3,3,GROUND-s.y-3,K.ink2);},
+  conv:function(g,s){px(g,s.x,s.y,s.w,4,K.ink2);px(g,s.x,s.y,s.w,1,'#6D6B6A');px(g,s.x,s.y+4,s.w,2,K.steel);
+    [s.x+3,s.x+s.w-6].forEach(function(lx){px(g,lx,s.y+6,3,GROUND-s.y-6,K.steelD);});px(g,s.x+3,GROUND-10,s.w-6,2,K.steelD);
+    px(g,s.x+s.w-8,s.y-10,2,10,K.ink2);px(g,s.x+s.w-9,s.y-14,4,2,K.green);px(g,s.x+s.w-9,s.y-12,4,2,K.mustard);},
+  desk:function(g,s){px(g,s.x,s.y,s.w,3,'#62605F');px(g,s.x,s.y,s.w,1,'#81807F');px(g,s.x,s.y+3,s.w,1,'#42403F');
+    [s.x+2,s.x+s.w-5].forEach(function(lx){px(g,lx,s.y+4,3,GROUND-s.y-4,'#42403F');});
+    px(g,s.x+s.w-24,s.y+6,16,GROUND-s.y-6,'#353433');for(var yy=s.y+9;yy<GROUND-3;yy+=5){px(g,s.x+s.w-22,yy,8,1,'#5B5958');px(g,s.x+s.w-12,yy,1,1,'#97AED4');}
+    px(g,s.x+12,GROUND-12,10,2,'#5B5958');px(g,s.x+16,GROUND-10,2,8,'#5B5958');px(g,s.x+12,GROUND-2,10,2,'#5B5958');px(g,s.x+20,GROUND-22,2,10,'#5B5958');}
+};
+function farCranes(g,r,p,L){farSaw(g,r,p,L);[70,300,500].forEach(function(x){px(g,x,FB-52,2,52,p.far[1]);px(g,x+40,FB-52,2,52,p.far[1]);px(g,x-8,FB-56,58,3,p.far[1]);px(g,x+18,FB-52,1,18,p.fw);px(g,x+16,FB-34,5,2,p.fw);});}
+function van(g,x){px(g,x,GROUND-20,44,14,K.paper);px(g,x+34,GROUND-18,9,6,K.glass);px(g,x,GROUND-12,44,2,K.teal);px(g,x+42,GROUND-9,2,2,K.mustard);px(g,x-1,GROUND-7,46,2,K.ink2);
+  [x+9,x+35].forEach(function(cx){disc(g,cx,GROUND-4,4,K.ink);disc(g,cx,GROUND-4,1,K.steel);});px(g,x+4,GROUND-17,14,5,K.cream);text(g,'EU',x+7,GROUND-17,K.teal);}
+function gate(g,cx,label){px(g,cx-16,GROUND-44,2,44,'#6A6968');px(g,cx+14,GROUND-44,2,44,'#6A6968');px(g,cx-18,GROUND-2,6,2,'#6A6968');px(g,cx+12,GROUND-2,6,2,'#6A6968');
+  var w=tw(label)+8,x=cx-Math.floor(w/2);px(g,x,GROUND-53,w,9,K.teal);px(g,x,GROUND-45,w,1,K.tealD);text(g,label,x+4,GROUND-51,K.paper);}
+
+/* little animated things drawn on the main canvas (screen coordinates) */
+function cat(x,y,t){var c='#504E4C';px(ctx,x,y+2,6,3,c);px(ctx,x+5,y,3,3,c);px(ctx,x+5,y-1,1,1,c);px(ctx,x+7,y-1,1,1,c);px(ctx,x+6,y+1,1,1,K.mustard);
+  var u=Math.floor(t/24)%2;px(ctx,x-1,y+1-u,1,2,c);px(ctx,x-2,y-u,1,1,c);}
+function forklift(x,face,t){ctx.save();if(face<0){ctx.translate(x*2+24,0);ctx.scale(-1,1);}
+  var y=GROUND;px(ctx,x+1,y-12,13,8,K.mustard);px(ctx,x+1,y-12,13,1,'#F6D268');px(ctx,x+1,y-6,13,1,K.mustardD);
+  px(ctx,x+3,y-21,1,9,K.ink);px(ctx,x+11,y-21,1,9,K.ink);px(ctx,x+3,y-21,9,1,K.ink);
+  px(ctx,x+6,y-18,3,3,K.skin);px(ctx,x+6,y-19,3,1,'#5A3E2E');px(ctx,x+5,y-15,4,3,'#E16C55');
+  px(ctx,x+2,y-4,4,4,K.ink);px(ctx,x+9,y-4,4,4,K.ink);px(ctx,x+3,y-3,2,2,K.steel);px(ctx,x+10,y-3,2,2,K.steel);
+  px(ctx,x+15,y-23,2,23,K.ink2);px(ctx,x+17,y-2,7,1,K.ink2);var lift=Math.round(tri(t*0.05,4));
+  box(ctx,x+17,y-10-lift,8,8,K.wood,K.woodD);px(ctx,x+17,y-3-lift,7,1,K.ink2);ctx.restore();}
+function person(x,y,o,lf,face,arm,af){var sk=o.skin||K.skin,sh=o.shirt,ad=o.shirtD||sh,pn=o.pants||'#3B3A38';
+  px(ctx,x+1,y,4,2,o.hair);px(ctx,x+1,y+2,4,3,sk);px(ctx,x+(face>0?3:2),y+3,1,1,K.ink);
+  if(o.hat){px(ctx,x+1,y-1,4,2,o.hat);px(ctx,x,y+1,6,1,o.hat);}
+  px(ctx,x+1,y+5,4,5,sh);
+  if(arm===1){var wx=face>0?x+5:x;px(ctx,wx,y+2,1,4,ad);px(ctx,wx+(af?(face>0?1:-1):0),y+1,1,1,sk);var ox=face>0?x:x+5;px(ctx,ox,y+5,1,4,ad);px(ctx,ox,y+9,1,1,sk);}
+  else if(arm===2){var fx=face>0?x+5:x;px(ctx,fx,y+5,1,2,ad);px(ctx,fx+(face>0?1:-1),y+6+af,1,1,sk);var bx=face>0?x:x+5;px(ctx,bx,y+5,1,4,ad);px(ctx,bx,y+9,1,1,sk);}
+  else{px(ctx,x,y+5,1,4,ad);px(ctx,x+5,y+5,1,4,ad);px(ctx,x,y+9,1,1,sk);px(ctx,x+5,y+9,1,1,sk);}
+  if(lf){px(ctx,x+2,y+10,2,2,pn);px(ctx,x+2,y+12,2,1,K.ink);}else{px(ctx,x+1,y+10,1,2,pn);px(ctx,x+4,y+10,1,2,pn);px(ctx,x+1,y+12,1,1,K.ink);px(ctx,x+4,y+12,1,1,K.ink);}}
+function robot(x,y,f,eye,bad){px(ctx,x+2,y,1,2,K.ink);px(ctx,x+2,y,1,1,f?K.red:'#E88F7E');px(ctx,x,y+2,6,5,'#E9E4DA');px(ctx,x,y+6,6,1,'#C6C2BA');
+  px(ctx,x+1,y+3,4,2,K.ink);px(ctx,x+(eye>0?3:2),y+3,1,1,bad?K.red:'#97AED4');px(ctx,x+1,y+7,1,1,K.ink2);px(ctx,x+4,y+7,1,1,K.ink2);if(f){px(ctx,x+1,y+7,1,1,K.ink);}}
+
+/* ---------- hazards: machines (forklift, robots, a rolling tire) and small hopping bugs ----------
+   Colleagues and the robot helper never hurt; auto-walk never takes damage. patrol() is the one shared
+   back-and-forth path, so what you see is exactly what can hit you. */
+function patrol(n,at){var x=n.x0,face=n.face||-1,moving=false;
+  if(n.x1>n.x0){var d=n.x1-n.x0,t=(at*(n.sp||0.3)+(n.ph||0))%(2*d);if(t<d){x=n.x0+t;face=1;}else{x=n.x0+2*d-t;face=-1;}moving=!RM;}
+  return {x:Math.round(x),face:face,moving:moving};}
+function hopY(h,at){if(RM)return 0;var k=(at+(h.ph||0))%80;return k<26?Math.round(Math.sin(Math.PI*k/26)*9):0;}
+function hazards(at){var out=[];
+  L.npcs.forEach(function(n){if(n.kind!=='forklift'&&n.kind!=='robot')return;var q=patrol(n,at);
+    if(n.kind==='forklift')out.push({kind:'forklift',x:q.face<0?q.x:q.x+2,y:GROUND-20,w:22,h:20,sx:q.x,face:q.face}); /* mirrored drawing spans x-1..x+23 */
+    else out.push({kind:'robot',x:q.x,y:GROUND-7,w:6,h:7,sx:q.x,face:q.face});});
+  (L.haz||[]).forEach(function(h,ix){if(FIXED[ix])return;var q=patrol(h,at); /* a stomped bug stays fixed until the level restarts */
+    if(h.kind==='tire')out.push({kind:'tire',x:q.x+1,y:GROUND-10,w:9,h:9,sx:q.x,face:q.face});
+    else{var hop=hopY(h,at);out.push({kind:'bug',ix:ix,x:q.x+1,y:GROUND-6-hop,w:7,h:5,sx:q.x,hop:hop,face:q.face});}});
+  return out;}
+var BUG=[".......k.","..kkkk.k.",".kttTtkkk","kTtttTkwk","kttTttkkk",".kkkkkkk."],BUGLEG=[".k.k.k...","k.k.k...."],
+  BUGC={k:K.ink,t:K.terra,T:K.terraD,w:K.paper};
+function drawHaz(c0){var at=RM?0:tick;
+  hazards(at).forEach(function(h){if(h.kind!=='tire'&&h.kind!=='bug')return;var sx=h.sx-c0;if(sx<-16||sx>W+16)return;
+    if(h.kind==='tire'){var cx=sx+5,cy=GROUND-6,a=h.sx/5;disc(ctx,cx,cy,5,K.ink);disc(ctx,cx,cy,3,K.ink2);disc(ctx,cx,cy,1,K.steel);
+      for(var s=0;s<2;s++){var b=a+s*Math.PI;px(ctx,cx+Math.round(Math.cos(b)*3),cy+Math.round(Math.sin(b)*3),1,1,K.steel);}return;}
+    var rows=BUG.concat([BUGLEG[(!RM&&Math.floor(at/6)%2)?1:0]]),y0=GROUND-7-h.hop;
+    for(var r=0;r<rows.length;r++)for(var c=0;c<9;c++){var ch=rows[r][c];if(ch!=='.')px(ctx,sx+(h.face<0?8-c:c),y0+r,1,1,BUGC[ch]);}});}
+
+/* ---------- the eight levels ---------- */
+var LV=[
+{n:'01',yrs:'2010–2015',co:'Rehvihunt OÜ',role:'Co-founder & CEO',theme:'The Workshop',seed:3,ruler:Y(2010,2015),
+ alt:'young Risto, holding a tire wrench, walks along a 2010 Tallinn workshop street with tire stacks, a pallet and a tire-hotel rack.',
+ intro:'Young Risto co-founds Rehvihunt, a tire workshop in Tallinn.',
+ pal:{sky:['#F0B5AA','#F3C4BB','#F6D5CE'],yr:'#ECA395',sun:'#F2C230',sunX:312,sunY:82,sunR:12,far:['#ECA395','#E99484'],fw:'#E5826F',mid:['#856B1A','#6D5716'],
+   grass:['#91741D','#796118'],soil:['#872C1B','#712516'],rule:'#F4CBC4',cloud:'#FAE9E6',smoke:'#F7F4EE',flowers:['#F8F5EF','#F2C230','#DF634B'],birds:3,dust:'#EEACA0'},
+ far:function(g,r,p){farCity(g,r,p,0.45,false);},mid:function(g,r,p){midTrees(g,r,p,'pine');},
+ stacks:[{x:260,n:2,k:'tires'},{x:520,n:3,k:'tires'},{x:860,n:2,k:'tires'}],
+ plats:[{x:380,y:GROUND-30,w:70,k:'pallet'},{x:640,y:GROUND-38,w:80,k:'rack'}],
+ haz:[{kind:'tire',x0:556,x1:836,sp:0.7}],
+ facts:[{p:0,icon:'tire',t:'Tire hotel',d:'Rack tracking for hundreds to 1,000+ customer tire sets.'},
+        {p:1,icon:'cal',t:'Booking logic',d:'Defined the online booking logic, coded by an external developer. No more seasonal phone collisions.'},
+        {x:960,icon:'coin',t:'Full P&L',d:'Ran P&L, cash flow and hiring: €100k–€300k peak turnover.'}],
+ look:{style:'messy',top:K.terra,topD:K.terraD,brace:K.ink,tool:'wrench'},
+ npcs:[{x0:1052,x1:1052,act:'wave',shirt:K.teal,hair:'#6B4A3A'},{x0:1150,x1:1232,sp:0.3,act:'walk',shirt:K.blue,hair:K.ink,pants:K.blue}],
+ props:function(g){},
+ end:function(g,L){endHall(g,L,{wall:'#F7DAD5',wallD:'#F3C4BB',siding:1,roof:K.terra,roofD:K.terraD,door:'garage',sign:'REHVIHUNT',sub:'2010',chim:1});
+   tire(g,GX+GW+6,GROUND-6);tire(g,GX+GW+6,GROUND-12);tire(g,GX+GW+20,GROUND-6);},
+ anim:function(c0,t){cat(864-c0,GROUND-17,t);},
+ card:{sub:'Co-founder & CEO · Tallinn, Estonia · 2–5 core staff',
+   b:['Co-founded and ran a multi-bay tire workshop, tire hotel and B2B/B2C retail business: full P&L, cash flow, supplier credit terms and hiring.',
+      'Defined the business logic for online booking and tire-hotel rack tracking (coded by an external developer), ending seasonal phone collisions across hundreds to 1,000+ customer tire sets.',
+      'Built strict vehicle handover checklists and won high-trust repeat business without marketing spend. Sold the stake cleanly in 2015.'],
+   s:[['€100k–€300k','peak turnover'],['1,000+','customer tire sets'],['2–5','core staff']]}},
+
+{n:'02',yrs:'2015–2017',co:'Polyfur OÜ',role:'Production Manager',theme:'The Production Hall',seed:11,ruler:Y(2015,2017),sub:12,
+ alt:'Risto, now a production manager with a barcode scanner, crosses a foam factory yard with molds, a hot-wire cutter and a conveyor.',
+ intro:'Risto runs production at Polyfur and builds a low-cost MES without an IT department.',
+ pal:{sky:['#F9E4A2','#FBEAB9','#FCF1CF'],yr:'#F7D97F',sun:'#E47E6B',sunX:282,sunY:55,sunR:12,far:['#F7DC87','#F6D672'],fw:'#F3C845',mid:['#96781E','#7E6519'],
+   grass:['#A58421','#8C711C'],soil:['#6A5515','#574611'],rule:'#FAE7AC',cloud:'#FBF9F5',smoke:'#F7F3EC',flowers:['#F8F5EF','#DD5940'],birds:4,dust:'#F8E098'},
+ far:function(g,r,p,L){farSaw(g,r,p,L);},mid:function(g,r,p){midTrees(g,r,p,'round');},
+ stacks:[{x:230,n:2,k:'foam'},{x:560,n:2,k:'foam'},{x:900,n:3,k:'foam'}],
+ plats:[{x:330,y:GROUND-32,w:72,k:'table'},{x:680,y:GROUND-36,w:76,k:'mezz'}],
+ haz:[{kind:'bug',x0:780,x1:880,sp:0.35}],
+ facts:[{p:0,icon:'scan',t:'Low-cost MES',d:'Barcode scanners, label printers and naming rules: an MES built without an IT department.'},
+        {x:480,icon:'clock',t:'1 week → 15 min',d:'Physical inventory cut from 1 week to 15 minutes, with real-time offcut reuse.'},
+        {p:1,icon:'gear',t:'~8× capacity',d:'SMED cut mold changeovers from ~2 days to hours; peak capacity up to ~8× in 18 months.'}],
+ look:{style:'short',top:K.teal,topD:K.tealD,inner:'#E0E7F2',brace:K.mustard,tool:'scan'},
+ npcs:[{x0:524,x1:524,act:'work',face:-1,shirt:K.blue,hair:'#B5835A'},{x0:600,x1:650,sp:0.25,act:'walk',shirt:K.terra,hair:K.ink},{x0:1056,x1:1056,act:'wave',shirt:K.mustard,hair:'#6B4A3A'}],
+ props:function(g,r){px(g,440,GROUND-42,3,42,K.steelD);px(g,517,GROUND-42,3,42,K.steelD);px(g,440,GROUND-44,80,3,K.mustard);px(g,440,GROUND-41,80,1,K.mustardD);
+   px(g,448,GROUND-16,64,16,K.foam);px(g,448,GROUND-16,64,1,'#FBEDC3');for(var i=0;i<14;i++)px(g,450+Math.floor(r()*60),GROUND-14+Math.floor(r()*12),1,1,'#C6C2BA');
+   px(g,772,GROUND-14,112,3,K.ink2);for(var x=774;x<884;x+=6)px(g,x,GROUND-13,2,1,'#6D6B6A');[776,828,878].forEach(function(lx){px(g,lx,GROUND-11,2,11,K.ink2);});
+   signPost(g,150,['MES'],K.ink,K.mustard);},
+ end:function(g,L){endHall(g,L,{wall:'#FCF0CB',wallD:'#FAE7AC',siding:1,saw:1,roof:'#B69224',roofD:'#91741D',door:'roll',sign:'POLYFUR',chim:1});},
+ anim:function(c0,t){var cx=444+Math.round(tri(t*0.35,70));px(ctx,cx-c0,GROUND-46,6,4,K.ink);px(ctx,cx+2-c0,GROUND-42,1,26,K.red);
+   for(var k=0;k<4;k++){var x=772+Math.round((t*0.4+k*28)%104);px(ctx,x-c0,GROUND-19,8,5,K.foam);px(ctx,x-c0,GROUND-15,8,1,K.foamD);}},
+ card:{sub:'Production Manager · Tallinn, Estonia · 10–25 direct reports',
+   b:['Designed and deployed a zero-CapEx, low-cost MES and traceability workflow without an IT department: machine-readable product and offcut naming rules, 3D cutting planning linked to shop-floor PCs, barcode scanners and label printers.',
+      'Cut physical inventory from 1 week to 15 minutes and enabled real-time offcut reuse.',
+      'Theory of Constraints and SMED: mold changeover from ~2 days to hours, a redesigned floor layout and protected schedules. Peak capacity up to ~8× over 18 months without major machine CapEx.',
+      'Led 10–25 Estonian- and Russian-speaking operators with shift leads, visual SOPs and quality-linked daily output incentives.'],
+   s:[['15 min','inventory (was 1 week)'],['~8×','peak capacity'],['10–25','direct reports']]}},
+
+{n:'03',yrs:'2018–2019',co:'Palmse Mehaanikakoda OÜ',role:'Warehouse Manager',theme:'The Export Warehouse',seed:17,
+ ruler:[['SEP','2018'],['DEC','2018'],['MAR','2019'],['JUN','2019'],['SEP','2019'],['NOV','2019']],sub:3,
+ alt:'Risto, in a hard hat and safety vest, walks past addressed pallet racks, a forestry crane on a trailer and a forklift in the Estonian countryside.',
+ intro:'Risto builds the warehouse foundations of a heavy-machinery export plant.',
+ pal:{sky:['#C3C2C0','#D1D0CE','#DFDEDD'],yr:'#ACABA7',sun:'#F7DA83',sunX:232,sunY:42,sunR:11,far:['#A5A4A0','#95938F'],fw:'#F6F2EB',mid:['#4D4C49','#3E3D3B'],
+   grass:['#796118','#665114'],soil:['#7A7873','#666461'],rule:'#F5F1E8',cloud:'#FBF9F5',smoke:'#F8F5F0',flowers:['#F8F5EF','#F2C230','#97AED4'],birds:5,dust:'#AEADAA'},
+ far:function(g,r,p){farHills(g,r,p);},mid:function(g,r,p){midTrees(g,r,p,'pine');},
+ stacks:[{x:220,n:2,k:'crate'},{x:520,n:3,k:'crate'},{x:980,n:2,k:'crate'}],
+ plats:[{x:300,y:GROUND-34,w:70,k:'shelf',a:'A-01'},{x:760,y:GROUND-38,w:80,k:'shelf',a:'B-07'}],
+ facts:[{p:0,icon:'rack',t:'Rack addressing',d:'Rack and zone addressing built nearly single-handedly, with 0–1 support staff.'},
+        {x:640,icon:'mag',t:'Hidden stock found',d:'Structured stock visibility surfaced missing parts, duplicate orders and stagnant stock.'},
+        {p:1,icon:'warn',t:'ERP risk mapped',d:'Mapped the risks of a finance-first ERP rollout before master-data foundations existed.'}],
+ look:{style:'short',hat:K.mustard,hatD:K.mustardD,top:K.teal,topD:K.tealD,vest:'#E16C55',tool:'scan'},
+ npcs:[{kind:'forklift',x0:548,x1:730,sp:0.35},{x0:1056,x1:1056,act:'wave',shirt:'#E16C55',hair:'#8A6A4A',hat:K.paper}],
+ props:function(g){var x=392;px(g,x,GROUND-12,72,4,K.ink2);px(g,x+70,GROUND-11,10,2,K.ink2);
+   [x+8,x+22].forEach(function(cx){disc(g,cx,GROUND-5,5,K.ink);disc(g,cx,GROUND-5,2,K.steel);});
+   for(var k=0;k<4;k++)px(g,x+34+k*12,GROUND-26,2,14,K.terraD);
+   px(g,x+32,GROUND-22,40,10,'#8F721C');
+   for(var lg=0;lg<3;lg++){px(g,x+32,GROUND-21+lg*3,40,1,'#725B17');px(g,x+69,GROUND-21+lg*3,3,3,'#EDA99B');}
+   px(g,x+12,GROUND-36,5,24,K.terra);px(g,x+12,GROUND-36,1,24,'#E68673');
+   line(g,x+15,GROUND-36,x+44,GROUND-54,3,K.mustard);line(g,x+44,GROUND-54,x+60,GROUND-38,2,K.mustard);line(g,x+17,GROUND-30,x+34,GROUND-44,1,K.steelD);
+   px(g,x+58,GROUND-38,6,3,K.ink);px(g,x+57,GROUND-35,1,5,K.ink);px(g,x+64,GROUND-35,1,5,K.ink);
+   signPost(g,140,['PALMSE'],K.ink,K.mustard);},
+ end:function(g,L){endHall(g,L,{wall:'#E0DCD4',wallD:'#C3BFB8',siding:1,roof:'#7E7C78',roofD:'#62615D',door:'dock',sign:'WAREHOUSE'});},
+ anim:function(c0,t){},
+ card:{sub:'Warehouse Manager · Võsupere, Estonia · 0–1 support staff',
+   b:['Stepped into a hands-on warehouse role in a ~€30M heavy-machinery export plant (~3,500 forestry cranes and trailers a year, >95% export) and built rack and zone addressing and receiving-to-kitting controls nearly single-handedly.',
+      'Replaced paper-and-memory workarounds with structured stock visibility, surfacing missing parts, duplicate orders and stagnant stock.',
+      'Mapped the structural risks of rolling out finance-first ERP software onto multi-level fabrication before physical master data existed, then moved on to a formal systems mandate.'],
+   s:[['~€30M','export plant'],['~3,500','machines a year'],['0–1','support staff']]}},
+
+{n:'04',yrs:'2019–2024',co:'ARTESYN Biosolutions / Repligen Estonia OÜ',role:'Process Engineer / Production Systems & Master-Data Lead',theme:'The Bioprocess Plant',seed:29,ruler:Y(2019,2024),
+ alt:'Risto, in a lab coat with a laptop, walks through a bioprocess equipment plant with stainless skids, a pipe bridge and tanks; a 2020 sign marks the move to Repligen.',
+ intro:'Risto owns production systems and master data in a regulated bioprocess equipment plant.',
+ pal:{sky:['#B0C1DE','#C5D2E7','#DAE2EF'],yr:'#93ABD2',sun:'#F6D46E',sunX:200,sunY:32,sunR:12,far:['#A1B6D8','#8DA6CF'],fw:'#D5DFEE',mid:['#86A1CD','#6D8EC2','#C1CEE5'],
+   grass:['#7E7C78','#6A6965'],soil:['#8E8B85','#7A7873'],rule:'#F6F2EB',cloud:'#FDFCFA',smoke:'#FBF9F5',flowers:['#F8F5EF','#F2C230'],birds:3,dust:'#BAB9B6'},
+ far:function(g,r,p){farTanks(g,r,p);},mid:function(g,r,p){midTanks(g,r,p);},
+ stacks:[{x:180,n:2,k:'steel'},{x:560,n:2,k:'steel'},{x:930,n:2,k:'steel'}],
+ plats:[{x:360,y:GROUND-30,w:72,k:'skid'},{x:700,y:GROUND-38,w:84,k:'bridge'}],
+ haz:[{kind:'bug',x0:800,x1:905,sp:0.35,ph:30}],
+ facts:[{p:0,icon:'db',t:'Odoo + PDM',d:'Owned Odoo administration, planning and SolidWorks PDM → Odoo alignment in a regulated plant.'},
+        {p:1,icon:'doc',t:'Live BOM/ECO',d:'Live engineering-change workflows turned unreliable BOMs into a trusted planning backbone during the COVID surge.'},
+        {x:1000,icon:'swap',t:'Odoo → SAP',d:'Factory-side owner of master data, gap analysis and UAT in the move to corporate SAP.'}],
+ look:{style:'neat',beard:1,glasses:1,coat:1,top:'#F8F5F0',topD:'#D2CEC6',inner:K.teal,tool:'laptop'},
+ npcs:[{x0:470,x1:540,sp:0.2,act:'walk',shirt:'#F8F5F0',shirtD:'#D2CEC6',hair:'#C9A06A'},{x0:630,x1:630,act:'work',face:-1,shirt:K.blue,hair:K.ink},{x0:1058,x1:1058,act:'wave',shirt:K.teal,hair:'#8A5A3A'}],
+ props:function(g){signPost(g,100,['ARTESYN'],K.teal,K.paper);signPost(g,250,['2020','REPLIGEN'],K.ink,K.mustard);
+   px(g,466,GROUND-46,28,42,K.steel);px(g,468,GROUND-46,3,42,K.steelL);px(g,490,GROUND-46,3,42,K.steelD);
+   for(var i=0;i<3;i++)px(g,467+i,GROUND-47-i,26-2*i,1,K.steel);px(g,468,GROUND-4,3,4,K.steelD);px(g,489,GROUND-4,3,4,K.steelD);
+   px(g,476,GROUND-38,5,18,K.glass);px(g,476,GROUND-38,5,1,K.glassD);
+   px(g,606,GROUND-32,20,32,'#DDDDDD');px(g,606,GROUND-32,20,1,K.paper);px(g,609,GROUND-29,14,7,K.tealD);px(g,610,GROUND-28,6,1,'#97AED4');px(g,610,GROUND-26,9,1,'#6D8EC2');},
+ end:function(g,L){endHall(g,L,{wall:'#FAF7F2',wallD:'#E0DCD4',stripe:K.teal,roof:K.tealD,roofD:'#152A4C',door:'glass',sign:'REPLIGEN'});},
+ anim:function(c0,t){for(var k=0;k<4;k++){var by=GROUND-21-((t*0.3+k*4.5)%16);px(ctx,477+(k%3)-c0,Math.round(by),1,1,K.paper);}
+   for(var j=0;j<4;j++)px(ctx,610+j*4-c0,GROUND-18,2,2,((Math.floor(t/18)+j)%4===0)?K.red:K.green);
+   for(var m=0;m<4;m++){var fx=700+Math.round((t*0.7+m*21)%84);px(ctx,fx-c0,L.plats[1].y+8,3,1,'#D1DBEC');}
+   px(ctx,390-c0,L.plats[0].y+4,1,1,(Math.floor(t/30)%2)?K.green:K.ink2);},
+ card:{sub:'Process Engineer / Production Systems & Master-Data Lead · Estonia · 0 direct reports',
+   b:['Owned Odoo administration, production planning, master-data governance and SolidWorks PDM-to-Odoo alignment in a 20–50-person regulated bioprocessing equipment plant (2019–2022).',
+      'Designed custom Odoo logic (built by contracted developers) and live ECO workflows for engineer-to-order builds that started before BOM freeze: a trusted planning backbone during the COVID bioprocessing surge.',
+      'Continuous employment through Repligen’s ~$200M acquisition in late 2020.',
+      'Factory-side owner of master data, ETO-vs-SAP gap analysis, UAT and user readiness in the Odoo → SAP transition (2022–2024): business owner, not SAP configurator.'],
+   s:[['4 y 8 m','Nov 2019 – Jul 2024, continuous'],['20–50','person plant'],['0','direct reports']]}},
+
+{n:'05',yrs:'2022–2024',co:'Forecr OÜ',role:'Odoo ERP Implementation Lead',theme:'The Startup Stockroom',seed:41,ruler:Y(2022,2024),sub:12,
+ alt:'Risto, with a laptop, walks through a small edge-AI hardware stockroom with parcels, a workbench, a delivery van and a server rack; two founders wave at the door.',
+ intro:'Alongside the plant job, Risto builds an ERP backbone for a two-person hardware startup.',
+ pal:{sky:['#E0DCD4','#F4EFE6','#F9F6F1'],yr:'#C3BFB8',sun:'#D9472B',sunX:258,sunY:72,sunR:12,far:['#CDC9C1','#B9B6AF'],fw:'#F7F4EE',mid:['#4B4948','#343331'],
+   grass:['#565553','#3E3C3A'],soil:['#ABA7A1','#97948F'],rule:'#1E1C1A',cloud:'#FCFAF8',smoke:'#FAF7F2',flowers:['#F8F5EF','#F2C230','#D9472B'],birds:4,dust:'#CFCBC4'},
+ far:function(g,r,p){farTowers(g,r,p,false);},mid:function(g,r,p){midTrees(g,r,p,'round');},
+ stacks:[{x:240,n:2,k:'parcel'},{x:540,n:3,k:'parcel'},{x:920,n:2,k:'parcel'}],
+ plats:[{x:340,y:GROUND-32,w:72,k:'bench'},{x:700,y:GROUND-38,w:80,k:'office'}],
+ haz:[{kind:'bug',x0:790,x1:900,sp:0.35,ph:60}],
+ facts:[{p:0,icon:'box',t:'0 → 1 warehouse',d:'Warehouse, Quote-to-Cash and hardware serial-number traceability built in Odoo from scratch.'},
+        {x:470,icon:'globe',t:'Turkey ↔ EU',d:'Cross-border order, billing and accounting integration.'},
+        {p:1,icon:'coin',t:'Under €5,000',d:'Production go-live in ~1–2 months for under €5,000 total company spend.'}],
+ look:{style:'neat',beard:1,glasses:1,brace:K.terra,top:'#4870B2',topD:'#274C8A',inner:K.paper,tool:'laptop'},
+ npcs:[{x0:560,x1:650,sp:0.28,act:'walk',shirt:K.mustard,hair:K.ink},{x0:1098,x1:1098,act:'wave',shirt:K.terra,hair:'#2D2C2B'},{x0:1110,x1:1110,act:'wave',shirt:K.ink2,hair:'#6B4A3A'}],
+ props:function(g){signPost(g,150,['TR <> EU'],K.ink,K.mustard);van(g,596);
+   px(g,850,GROUND-36,18,36,'#353433');px(g,850,GROUND-36,18,1,'#4B4948');for(var yy=GROUND-32;yy<GROUND-3;yy+=5)px(g,852,yy,10,1,'#5B5958');},
+ end:function(g,L){endHall(g,L,{wall:'#F6F2EB',wallD:'#DCD7CF',stripe:K.terra,roof:K.ink2,roofD:K.ink,door:'glass',sign:'FORECR'});},
+ anim:function(c0,t){for(var yy=0;yy<6;yy++)px(ctx,864-c0,GROUND-32+yy*5,1,1,((Math.floor(t/9)+yy)%3===0)?K.mustard:'#97AED4');},
+ card:{sub:'Odoo ERP Implementation Lead · independent consulting alongside a full-time role · Tallinn',
+   b:['Built the physical warehouse structure, end-to-end Quote-to-Cash, SKU/BOM and hardware serial-number traceability, and Turkey↔EU order, billing and accounting integration in Odoo from scratch for a two-person edge-AI hardware startup.',
+      'Production go-live in ~1–2 months at under €5,000 total company spend, defining process, data and accounting rules with a contracted Odoo developer and a finance partner.',
+      'The foundation supported growth to €5.38M revenue and €1.32M net profit in 2024 (official Estonian Business Registry filings) with a lean 2–9-person team.',
+      'Trained founders and operations staff on daily ERP execution, so growth ran without a heavy back office.'],
+   s:[['~1–2 mo','to go-live'],['€5.38M','revenue in 2024'],['€1.32M','net profit in 2024']]}},
+
+{n:'06',yrs:'May–Aug 2025',co:'Windak OÜ',role:'ERP Specialist & Operations Strategist',theme:'The Machine Builder',seed:53,
+ ruler:[['MAY','2025'],['JUN','2025'],['JUL','2025'],['AUG','2025']],sub:4,
+ alt:'Risto, with a rolled blueprint, crosses a machine-builder yard with cable reels, a packaging machine, a steel walkway and a roadmap board in golden evening light.',
+ intro:'Three months as ERP key user: a diagnosis and a roadmap for a global machine builder.',
+ pal:{sky:['#EA9A8A','#F5CE59','#F7DA83'],yr:'#E27560',sun:'#D9472B',sunX:150,sunY:120,sunR:15,far:['#CEA529','#B39024'],fw:'#F7D778',mid:['#796118','#614E13'],
+   grass:['#91741D','#796118'],soil:['#772718','#622013'],rule:'#F9E4A2',cloud:'#FCF0CB',smoke:'#FDF6E0',flowers:['#F8F5EF','#F2C230'],birds:5,bird:'#6C2416',dust:'#F8DD8D'},
+ far:function(g,r,p,L){farCranes(g,r,p,L);},mid:function(g,r,p){midTrees(g,r,p,'mix');},
+ stacks:[{x:230,n:2,k:'reel'},{x:560,n:2,k:'reel'},{x:900,n:3,k:'reel'}],
+ plats:[{x:330,y:GROUND-34,w:76,k:'machine'},{x:690,y:GROUND-38,w:80,k:'walkway'}],
+ haz:[{kind:'bug',x0:920,x1:1040,sp:0.4,ph:10}],
+ facts:[{p:0,icon:'doc',t:'27-page diagnosis',d:'Group-wide Quote-to-Cash diagnosis covering Estonia, the US and Australia.'},
+        {x:480,icon:'gantt',t:'24-month roadmap',d:'A TOC/Lean transformation roadmap for an engineer-to-order machine builder.'},
+        {p:1,icon:'blue',t:'PDM + 3F + CAD2BOM',d:'Blueprint for PDM, Form-Fit-Function master data and CAD2BOM with Monitor G5.'}],
+ look:{style:'neat',beard:1,glasses:1,brace:K.mustard,top:'#254983',topD:'#1B3661',inner:K.paper,tool:'roll'},
+ npcs:[{x0:790,x1:870,sp:0.25,act:'walk',shirt:K.blue,hair:'#8A6A4A',hat:K.mustard},{x0:1056,x1:1056,act:'wave',shirt:K.terra,hair:K.ink}],
+ props:function(g){px(g,140,GROUND-28,2,28,K.woodD);px(g,166,GROUND-28,2,28,K.woodD);px(g,134,GROUND-50,40,24,K.paper);px(g,134,GROUND-50,40,1,K.ink2);px(g,134,GROUND-27,40,1,K.ink2);
+   text(g,'24 MO',137,GROUND-48,K.ink);px(g,138,GROUND-41,12,2,K.terra);px(g,146,GROUND-37,14,2,K.mustard);px(g,156,GROUND-33,12,2,K.teal);px(g,162,GROUND-29,9,2,K.blue);
+   disc(g,620,GROUND-19,18,K.wood);disc(g,620,GROUND-19,16,'#B89324');disc(g,620,GROUND-19,12,K.terra);for(var i=0;i<4;i++)disc(g,620,GROUND-19,11-i*3,i%2?K.terraD:K.terra);disc(g,620,GROUND-19,3,K.woodD);
+   px(g,600,GROUND-1,40,1,K.woodD);},
+ end:function(g,L){endHall(g,L,{wall:'#FBEDC1',wallD:'#F9E4A2',siding:1,roof:K.blue,roofD:K.blueD,door:'roll',sign:'WINDAK'});},
+ anim:function(c0,t){for(var k=0;k<3;k++){var a=t*0.03+k*2.094;px(ctx,Math.round(620+Math.cos(a)*14)-c0,Math.round(GROUND-19+Math.sin(a)*14),2,2,K.woodD);}
+   var cx=375-c0,cy=GROUND-17;disc(ctx,cx,cy,9,K.terraD);disc(ctx,cx,cy,7,K.terra);for(var s=0;s<2;s++){var b=t*0.08+s*1.571;line(ctx,cx,cy,Math.round(cx+Math.cos(b)*6),Math.round(cy+Math.sin(b)*6),1,K.ink2);line(ctx,cx,cy,Math.round(cx-Math.cos(b)*6),Math.round(cy-Math.sin(b)*6),1,K.ink2);}
+   px(ctx,cx-1,cy-1,3,3,K.woodD);},
+ card:{sub:'ERP Specialist & Operations Strategist · Monitor G5 key user · Tallinn · 3 months',
+   b:['Hired as Monitor G5 ERP key user/admin; delivered a 27-page group-wide Quote-to-Cash diagnosis and a 24-month TOC/Lean transformation roadmap covering Estonia, the US and Australia for an engineer-to-order cable-packaging machinery maker.',
+      'Architected the blueprint for PDM, Form-Fit-Function (3F) master-data governance, bidirectional CAD2BOM with Monitor G5, engineering capacity planning, realistic supplier lead times and serial/lot traceability.',
+      'Designed the shift from sequential to concurrent engineering with clear project and engineering manager accountability, and improved daily Monitor G5 data hygiene before a clean exit.'],
+   s:[['27 pages','Quote-to-Cash diagnosis'],['24 months','transformation roadmap'],['3','countries covered']]}},
+
+{n:'07',yrs:'2025–2026',co:'Oura Health Oy',role:'Operations Program Coordinator',theme:'The Assembly Line',seed:67,
+ ruler:[['AUG','2025'],['OCT','2025'],['DEC','2025'],['FEB','2026'],['APR','2026'],['JUL','2026']],sub:2,
+ alt:'Risto, with a laptop, walks along a generic assembly line at sunset; data dots travel from the workstations along an overhead tray to a data hub.',
+ intro:'Risto turns line spreadsheets into manufacturing data infrastructure, on an agency contract.',
+ pal:{sky:['#2D58A0','#5D81BB','#EA9A8A'],yr:'#7291C4',sun:'#D9472B',sunX:290,sunY:148,sunR:19,far:['#214176','#1C3865'],fw:'#597DB9',mid:['#182E54','#132543'],trunk:'#1E1C1A',
+   grass:['#1A335C','#152A4C'],soil:['#403E3C','#302E2C'],rule:'#ECA395',cloud:'#F0B5AA',smoke:'#97AED4',flowers:['#F7DAD5','#F2C230'],birds:4,bird:'#343331',dust:'#597DB9'},
+ far:function(g,r,p){farTowers(g,r,p,false);},mid:function(g,r,p){midTrees(g,r,p,'round');},
+ stacks:[{x:250,n:2,k:'tote'},{x:580,n:2,k:'tote'},{x:930,n:2,k:'tote'}],
+ plats:[{x:350,y:GROUND-32,w:74,k:'conv'},{x:700,y:GROUND-38,w:84,k:'conv'}],
+ haz:[{kind:'bug',x0:600,x1:690,sp:0.35,ph:45}],
+ facts:[{p:0,icon:'line',t:'37-step line',d:'Data-integration architecture across a 37-step assembly line and 7+ equipment vendors.'},
+        {x:480,icon:'db',t:'ETL hub in 5 weeks',d:'A two-stage, hash-verified ETL and reporting hub across 20+ workstations.'},
+        {p:1,icon:'cal',t:'4 → 11 months',d:'The initial 4-month assignment was extended to 11 months as the scope grew.'}],
+ look:{style:'neat',beard:1,glasses:1,brace:K.terra,top:'#A9A7A4',topD:'#8C8A85',inner:'#E0E7F2',pants:'#403E3C',pantsD:'#292725',tool:'laptop'},
+ npcs:[{x0:304,x1:304,act:'work',face:1,shirt:K.blue,hair:'#8A6A4A'},{x0:544,x1:544,act:'work',face:1,shirt:K.teal,hair:K.ink},{x0:846,x1:846,act:'work',face:1,shirt:K.blue,hair:'#C9A06A'},
+       {x0:1056,x1:1056,act:'wave',shirt:K.mustard,hair:'#6B4A3A'}],
+ props:function(g){px(g,100,GROUND-63,960,2,'#686662');
+   for(var x=110;x<1040;x+=60){px(g,x,GROUND-20,40,3,K.steel);px(g,x,GROUND-20,40,1,K.steelL);px(g,x+2,GROUND-17,2,17,K.steelD);px(g,x+36,GROUND-17,2,17,K.steelD);
+     px(g,x+16,GROUND-31,10,8,K.ink2);px(g,x+17,GROUND-30,8,6,'#23467E');px(g,x+20,GROUND-23,2,3,K.ink2);px(g,x+24,GROUND-61,1,30,'#686662');}
+   [['S01',118],['S12',418],['S24',658],['S37',1018]].forEach(function(s){px(g,s[1]+7,GROUND-61,1,4,'#686662');px(g,s[1],GROUND-57,15,8,K.paper);text(g,s[0],s[1]+2,GROUND-56,K.ink);});},
+ end:function(g,L){endHall(g,L,{wall:'#D7D2CA',wallD:'#B7B3AC',stripe:K.teal,roof:K.ink2,roofD:K.ink,door:'glass',sign:'DATA HUB'});},
+ anim:function(c0,t){for(var k=0;k<12;k++){var x=100+Math.round((t*0.9+k*80)%960);px(ctx,x-c0,GROUND-64,2,2,'#97AED4');}
+   L.plats.forEach(function(s){var o=Math.floor(t*0.5)%5;for(var x=s.x+1+o;x<s.x+s.w-1;x+=5)px(ctx,x-c0,s.y+2,2,1,K.ink);});
+   var bx=GX+12-c0;px(ctx,bx,GROUND-44,28,18,K.ink);for(var b=0;b<5;b++){var h=4+Math.round(tri(t*0.15+b*7,9));px(ctx,bx+3+b*5,GROUND-28-h,3,h,b===4?K.mustard:'#97AED4');}},
+ card:{sub:'Operations Program Coordinator · agency fixed-term contract via Barona Eesti OÜ · Estonia / remote · 0 direct reports',
+   b:['Joined on an initial 4-month agency assignment and was extended to 11 months, reporting to the Senior Director, Manufacturing, after turning fragmented line spreadsheets into core manufacturing data infrastructure.',
+      'Designed and launched a zero-SaaS, two-stage, hash-verified ETL and reporting hub in 5 weeks across 20+ workstations and 28+ operator guides: an immutable raw layer, a strictly typed normalized layer and per-unit yield views.',
+      'Led data-integration architecture across a 37-step assembly line (14 inspection gates) and 7+ external equipment vendors.',
+      'Broke a multi-month data stalemate with a manufacturing partner through a 3-track hybrid strategy: live line visibility within weeks, plus a dated migration path.',
+      'Authored a vendor-agnostic Equipment Data Integration Standard and an RFQ specification generator for handover at contract end.'],
+   s:[['37','step assembly line'],['20+','workstations'],['7+','equipment vendors']]}},
+
+{n:'08',yrs:'2026',co:'Independent AI projects',role:'Secondary evidence',theme:'The Night Lab',seed:79,secondary:true,fireworks:true,buddy:true,
+ ruler:[['AUG','2026'],['SEP','2026'],['OCT','2026'],['NOV','2026']],sub:4,
+ alt:'at night, Risto in a hoodie walks with a small robot helper past PLAN, CHECK and COST LOCK gates, desks and server boxes to a lit door that says YOUR TEAM?',
+ intro:'A side project in 2026: AI agents under the same quality rules as a factory line.',
+ pal:{sky:['#0D1A2F','#11213C','#152A4C'],yr:'#1A335C',sunX:318,sunY:40,moon:1,stars:1,far:['#152A4C','#11223E'],fw:'#1C3865',mid:['#2C2A28','#1E1C1A'],trunk:'#151412',
+   grass:['#182E54','#132543'],soil:['#343331','#252321'],rule:'#B7B3AC',cloud:'#182E54',smoke:'#1F3C6D',flowers:['#6D8EC2','#B7B3AC'],birds:0,dust:'#565553',pop:K.mustard},
+ far:function(g,r,p){farTowers(g,r,p,true);},mid:function(g,r,p){midTrees(g,r,p,'round');},
+ stacks:[{x:250,n:2,k:'server'},{x:570,n:2,k:'server'},{x:930,n:3,k:'server'}],
+ plats:[{x:340,y:GROUND-32,w:72,k:'desk'},{x:690,y:GROUND-38,w:80,k:'desk'}],
+ facts:[{p:0,icon:'robot',t:'Plan apart from doing',d:'Strict separation of planning and execution for AI agents.'},
+        {x:480,icon:'mag',t:'Independent critics',d:'Adversarial verification checks the work before it counts as done.'},
+        {p:1,icon:'lock',t:'Hard cost locks',d:'Hard budget locks and structured telemetry on every run.'}],
+ look:{style:'neat',beard:1,glasses:1,top:K.terra,topD:K.terraD,inner:K.paper,tool:'laptop'},
+ npcs:[{kind:'robot',x0:176,x1:236,sp:0.3},{kind:'robot',x0:420,x1:540,sp:0.25,ph:40},{kind:'robot',x0:790,x1:900,sp:0.3,ph:20}],
+ props:function(g){gate(g,160,'PLAN');gate(g,480,'CHECK');gate(g,850,'COST LOCK');
+   px(g,614,GROUND-30,2,30,'#6A6968');px(g,640,GROUND-30,2,30,'#6A6968');px(g,604,GROUND-52,48,24,'#0E1C32');px(g,604,GROUND-52,48,1,'#6A6968');},
+ end:function(g,L){endHall(g,L,{wall:'#182E54',wallD:'#142747',roof:'#0F1E36',roofD:'#0A1425',door:'glass',glassC:K.lit,glassD:'#D5AB2A',glassH:'#F9E4A2',doorC:'#F7DA83',sign:'YOUR TEAM?',signBg:K.terra,signFg:K.paper});},
+ anim:function(c0,t){var o=Math.floor(t/6);for(var r=0;r<5;r++){var w=8+((r*7+o)%5)*6;px(ctx,608-c0,GROUND-48+r*4,Math.min(w,40),1,r%2?'#97AED4':K.mustard);}
+   [160,480,850].forEach(function(cx,i){px(ctx,cx-14-c0,GROUND-44,28,1,(Math.floor(t/20)+i)%2?'#97AED4':'#23467E');});},
+ card:{sub:'Independent projects · secondary evidence · Aug–Nov 2026',
+   b:['Architected a governed multi-agent AI workflow harness that applies industrial quality controls: strict separation of planning and execution, independent adversarial verification critics, hard budget/cost locks and structured telemetry.',
+      'Prototyped automated engineering/construction specification extraction for structured quoting.'],
+   s:[['Plan ≠ do','planning apart from execution'],['Critics','independent verification'],['Cost locks','hard budget limits']],
+   next:'Level 09 · your team? Open to remote, hybrid or relocation (Switzerland / EU).'}}
+];
+
+/* ---------- level loading ---------- */
+var L,li=0,SOL=[],FACTS=[],AJ=[],LK,skyC,farC,midC,worldC,done=[];
+var LOOKDEF={hair:'#E3D3A0',hairD:'#BFA66A',brace:null,glasses:0,skin:K.skin,mouth:K.mouth,top:K.terra,topD:K.terraD,inner:K.paper,pants:K.jeans,pantsD:K.jeansD,style:'short',beard:0,grey:0,hat:null,hatD:null,vest:null,coat:0,tool:null,stub:'#D8BC94'};
+function buildSky(p){var s=mk(W,GROUND+2),g=s[1],b=p.sky;px(g,0,0,W,75,b[0]);px(g,0,75,W,63,b[1]);px(g,0,138,W,GROUND+2-138,b[2]);
+  for(var x=0;x<W;x+=2){px(g,x,74,1,1,b[1]);px(g,x+1,75,1,1,b[0]);px(g,x,137,1,1,b[2]);px(g,x+1,138,1,1,b[1]);}
+  if(p.stars){var r=rng(99);for(var i=0;i<100;i++)px(g,Math.floor(r()*W),Math.floor(r()*130),1,1,r()<0.3?K.cream:'#7896C6');}
+  return s[0];}
+function buildWorld(){var t=mk(WORLD,H),g=t[1],p=L.pal,r=rng(L.seed);
+  px(g,0,GROUND,WORLD,H-GROUND,p.soil[0]);px(g,0,GROUND,WORLD,2,p.grass[0]);px(g,0,GROUND+2,WORLD,1,p.grass[1]);
+  for(var y=GROUND+5;y<H;y+=3)for(var x=(y*7)%5;x<WORLD;x+=5+Math.floor(r()*4))px(g,x,y,2,1,p.soil[1]);
+  for(var x2=6;x2<WORLD;x2+=9+Math.floor(r()*14)){px(g,x2,GROUND-1,1,1,p.grass[0]);px(g,x2+2,GROUND-2,1,2,p.grass[0]);px(g,x2+4,GROUND-1,1,1,p.grass[1]);
+    if(p.flowers&&r()<0.35)px(g,x2+2,GROUND-3,1,1,p.flowers[Math.floor(r()*p.flowers.length)]);}
+  /* timeline ruler under the road */
+  var n=L.ruler.length,sp=(RX1-RX0)/(n-1),sub=L.sub||10;
+  px(g,0,GROUND+10,WORLD,20,p.soil[0]);px(g,0,GROUND+16,WORLD,1,p.rule);
+  for(var i=0;i<n;i++){var rx=Math.round(RX0+i*sp),lab=L.ruler[i][0];px(g,rx,GROUND+11,1,10,p.rule);text(g,lab,rx-Math.floor(tw(lab)/2),GROUND+23,p.rule);
+    if(i<n-1)for(var m=1;m<sub;m++)px(g,Math.round(rx+m*sp/sub),GROUND+14,1,(m*2===sub?5:3),p.rule);}
+  /* start signpost with the first year */
+  var y0=L.ruler[0][1];px(g,46,GROUND-26,2,26,K.woodD);px(g,36,GROUND-30,24,11,K.terra);px(g,60,GROUND-28,2,7,K.terra);px(g,62,GROUND-26,1,3,K.terra);text(g,y0,40,GROUND-27,K.paper);
+  L.props(g,r,p);
+  L.plats.forEach(function(s){PLAT[s.k](g,s);});
+  L.stacks.forEach(function(s){for(var k=0;k<s.n;k++)UNIT[s.k](g,s.x,GROUND-s.n*6+k*6);});
+  L.end(g,L);
+  px(g,FLAG_X-2,GROUND-2,6,2,K.ink);
+  return t[0];}
+function loadLevel(i){li=i;L=LV[i];L.chim=[];
+  var lk={},k;for(k in LOOKDEF)lk[k]=LOOKDEF[k];for(k in L.look)lk[k]=L.look[k];LK=lk;
+  skyC=buildSky(L.pal);
+  var f=mk(FAR_W,H);L.far(f[1],rng(L.seed+7),L.pal,L);farC=f[0];
+  var m=mk(MID_W,H);L.mid(m[1],rng(L.seed+21),L.pal,L);midC=m[0];
+  worldC=buildWorld();
+  SOL=L.stacks.map(function(s){return {x:s.x,w:14,h:s.n*6,y:GROUND-s.n*6};}).concat(L.plats.map(function(s){return {x:s.x,y:s.y,w:s.w,h:4,oneWay:true};}));
+  AJ=L.plats.map(function(s){return s.x-24;});
+  FACTS=L.facts.map(function(f){var o={icon:f.icon,title:f.t,text:f.d};
+    if(f.p!==undefined){var pl=L.plats[f.p];o.x=pl.x+Math.floor(pl.w/2)-4;o.y=pl.y-15;}else{o.x=f.x;o.y=GROUND-22;}return o;});
+  $('hudLvl').textContent=L.n;$('hudWhere').textContent=L.co;
+  $('hudWhere').parentNode.title='Level '+L.n+' of 0'+LV.length+' · '+L.yrs+' · '+L.co+' · '+L.theme;
+  cv.setAttribute('aria-label','Pixel-art game, level '+L.n+' of 0'+LV.length+' ('+L.yrs+', '+L.co+'): '+L.alt+' Use the Plain CV button for the same content as text.');
+  updNav();reset();if(SND.ctx)sndChords(i);}
+
+/* ---------- player, physics, state ---------- */
+var HB={ox:2,w:8,h:20};
+var P,B,got,state='title',auto=false,cam=0,tick=0,parts=[],pops=[],lastAuto=-99,cheerT=0,SPEED=1;
+var inp={l:false,r:false,jumpBuf:0};
+/* hearts: n of 3; inv = steps of no damage after a hit; kb = knockback steps (kd = direction); dead = steps until the level restarts.
+   hits, autoTouch (auto-walk passed through a hazard without damage) and blinks are counters for the self-test. */
+var HP={n:3,inv:0,kb:0,kd:1,dead:0,hits:0,autoTouch:0,shown:true,blinks:0};
+var HNAME={forklift:'The forklift',robot:'A robot',tire:'A rolling tire',bug:'A bug'};
+/* FIXED: bugs stomped on this level (index in L.haz). RUN: the whole run for the last card (best facts and bugs per level,
+   hearts lost); "Play from the start" clears it. HINT: the one-time "JUMP!" sign at the first hazard (n = times shown, t = steps left).
+   chirpT: game steps until the next bird chirp. */
+var FIXED={},RUN={facts:[],bugs:[],lost:0},HINT={n:0,t:0},chirpT=600;
+function resetRun(){RUN={facts:[],bugs:[],lost:0};}
+function runStats(){function sum(a){return a.reduce(function(s,v){return s+(v||0);},0);}
+  return {facts:sum(RUN.facts),factsMax:LV.length*3,bugs:sum(RUN.bugs),lost:RUN.lost};}
+function nextChirp(){return 360+Math.floor(Math.random()*480);} /* 6-14 s at 60 steps a second */
+function reset(){P={x:24,y:GROUND-HB.h,vx:0,vy:0,face:1,onGround:true,coyote:0,walk:0};B={x:P.x-14,y:P.y-12};got=[false,false,false];parts=[];pops=[];lastAuto=-99;cam=0;
+  HP.n=3;HP.inv=0;HP.kb=0;HP.dead=0;FIXED={};chirpT=nextChirp();updHud();}
+/* out of hearts: back to the start of the same level with 3 hearts; the facts already found stay found */
+function respawn(){P={x:24,y:GROUND-HB.h,vx:0,vy:0,face:1,onGround:true,coyote:0,walk:0};B={x:P.x-14,y:P.y-12};
+  HP.n=3;HP.inv=60;HP.kb=0;HP.dead=0;lastAuto=-99;cam=0;inp.jumpBuf=0;updHud();}
+function hurt(h){HP.n=Math.max(0,HP.n-1);HP.hits++;RUN.lost++;HP.inv=60;HP.kb=12;
+  HP.kd=(P.x+HB.ox+HB.w/2)<(h.x+h.w/2)?-1:1;P.vy=-3.2;P.onGround=false;P.coyote=0;inp.jumpBuf=0;
+  if(!RM)for(var k=0;k<8;k++)parts.push({x:P.x+6,y:P.y+8,vx:(Math.random()-0.5)*2.2,vy:-Math.random()*2,life:22,c:k%2?K.paper:K.terra});
+  sndHurt();updHud();
+  if(HP.n<=0){HP.dead=RM?1:45;toast('<b>Out of hearts.</b> Level '+L.n+' starts again. The facts you found stay found.');}
+  else toast('<b>Ouch!</b> '+HNAME[h.kind]+' cost you a heart: '+HP.n+' of 3 left.');}
+/* landing on a bug from above fixes it: it is gone for this level, the hero bounces up and no heart is lost.
+   Machines (tire, forklift, robots) are never stompable. */
+function stomp(h){FIXED[h.ix]=true;RUN.bugs[li]=Math.max(RUN.bugs[li]||0,Object.keys(FIXED).length);
+  P.y=h.y-HB.h;P.vy=-4;P.onGround=false;P.coyote=0;inp.jumpBuf=0;
+  pops.push({x:h.x+3,y:h.y-6,t:0,s:'BUG FIXED'});
+  if(!RM)for(var k=0;k<10;k++)parts.push({x:h.x+3,y:h.y+2,vx:(Math.random()-0.5)*2.6,vy:-Math.random()*1.6,life:20,c:k%2?K.paper:K.terra});
+  sndStomp();toast('<b>Bug fixed!</b> Landing on a bug squashes it.');}
+function overlap(s){var a=P.x+HB.ox,b=a+HB.w,c=P.y,d=P.y+HB.h;return a<s.x+s.w&&b>s.x&&c<s.y+s.h&&d>s.y;}
+function jump(){inp.jumpBuf=7;}
+function updParts(){parts=parts.filter(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=(p.gr===undefined?0.2:p.gr);return --p.life>0;});
+  pops=pops.filter(function(p){return ++p.t<48;});}
+function step(){
+  if(state==='cheer'){cheerT++;P.vy=Math.min(P.vy+0.35,7);P.y+=P.vy;P.walk=0;
+    if(P.y+HB.h>=GROUND){P.y=GROUND-HB.h;P.vy=0;P.onGround=true;if(cheerT<34){P.vy=-3.4;P.onGround=false;}}else P.onGround=false;
+    if(L.fireworks&&cheerT%16===1)firework();
+    updParts();if(cheerT>=(L.fireworks?100:60))openCard();return;}
+  if(HP.dead){HP.dead--;if(!HP.dead){respawn();return;}}
+  if(HP.inv>0)HP.inv--;
+  var dir=(inp.r?1:0)-(inp.l?1:0);
+  if(auto){dir=1;var fx=P.x+HB.ox+HB.w;
+    SOL.forEach(function(s){if(!s.oneWay&&P.onGround&&s.x>=fx-1&&s.x-fx<16&&lastAuto!==s.x){lastAuto=s.x;jump();}});
+    AJ.forEach(function(j){if(P.onGround&&P.x>=j&&P.x<j+2&&lastAuto!==j){lastAuto=j;jump();}});}
+  if(HP.dead||HP.kb)dir=0;
+  P.vx=dir*1.6;if(dir)P.face=dir;
+  if(HP.kb>0){P.vx=HP.kd*2;HP.kb--;}
+  if(inp.jumpBuf>0&&!HP.dead&&!HP.kb&&(P.onGround||P.coyote>0)){P.vy=-5.6;P.onGround=false;P.coyote=0;inp.jumpBuf=0;}
+  if(inp.jumpBuf>0)inp.jumpBuf--;
+  P.vy=Math.min(P.vy+0.35,7);
+  P.x=Math.max(0,Math.min(WORLD-12,P.x+P.vx));
+  SOL.forEach(function(s){if(!s.oneWay&&overlap(s)){if(P.vx>0)P.x=s.x-HB.ox-HB.w;else if(P.vx<0)P.x=s.x+s.w-HB.ox;}});
+  var prevBottom=P.y+HB.h,wasGround=P.onGround,fallV=P.vy;P.y+=P.vy;P.onGround=false;
+  if(P.y+HB.h>=GROUND){P.y=GROUND-HB.h;P.vy=0;P.onGround=true;}
+  SOL.forEach(function(s){if(!overlap(s))return;
+    if(s.oneWay){if(P.vy>=0&&prevBottom<=s.y+0.01){P.y=s.y-HB.h;P.vy=0;P.onGround=true;}}
+    else if(P.vy>0){P.y=s.y-HB.h;P.vy=0;P.onGround=true;}else if(P.vy<0){P.y=s.y+s.h;P.vy=0;}});
+  if(wasGround&&!P.onGround&&P.vy>=0)P.coyote=6;else if(P.coyote>0)P.coyote--;
+  P.walk=(dir&&P.onGround)?P.walk+1:0;
+  if(!RM&&P.walk&&P.walk%10===1)parts.push({x:P.x+(P.face>0?3:8),y:P.y+19,vx:-P.face*0.3,vy:-0.25,life:14,c:L.pal.dust||K.cream,gr:0,s:1});
+  if(!HP.dead){var hz=hazards(RM?0:tick);
+    for(var hi=0;hi<hz.length;hi++)if(overlap(hz[hi])){var hh=hz[hi];
+      if(auto)HP.autoTouch++;else if(hh.kind==='bug'&&fallV>0&&prevBottom<=hh.y+2)stomp(hh);else if(!HP.inv)hurt(hh);break;}
+    /* the first time the first hazard of level 01 comes within 120 px, show "JUMP!" over it for 2 s (once per page load, not in auto-walk) */
+    if(!HINT.n&&!auto&&li===0&&hz.length&&Math.abs(hz[0].x+hz[0].w/2-(P.x+HB.ox+HB.w/2))<=120){HINT.n=1;HINT.t=120;}}
+  if(HINT.t>0)HINT.t--;
+  if(--chirpT<=0){chirpT=nextChirp();if((L.pal.birds||0)>0)sndChirp();}
+  if(!HP.dead)FACTS.forEach(function(f,i){if(got[i])return;if(overlap({x:f.x,y:f.y,w:9,h:9})){got[i]=true;collect(i);}});
+  updParts();
+  if(!HP.dead&&P.x+HB.ox+HB.w>=FLAG_X)reachFlag();
+  cam=Math.max(0,Math.min(WORLD-W,P.x-140));
+}
+function firework(){var x=cam+60+Math.random()*280,y=30+Math.random()*55,cols=[K.mustard,K.terra,K.paper,'#97AED4','#E88F7E'],c=cols[Math.floor(Math.random()*cols.length)];
+  for(var k=0;k<22;k++){var a=k/22*Math.PI*2,v=0.8+Math.random()*0.9;parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:34+Math.floor(Math.random()*10),c:c,gr:0.04,s:1});}}
+function reachFlag(){if(state!=='play')return;inp.l=inp.r=false;sndFlag();
+  if(RM){openCard();return;}
+  state='cheer';cheerT=0;P.vy=-3.8;P.onGround=false;var cols=[K.terra,K.mustard,K.teal,K.paper];
+  for(var k=0;k<26;k++)parts.push({x:FLAG_X+9,y:GROUND-44,vx:(Math.random()-0.5)*3,vy:-Math.random()*3-0.6,life:54,c:cols[k%4],gr:0.12});}
+
+/* ---------- drawing ---------- */
+var HSP=mk(18,26),hsC=HSP[0],hsG=HSP[1];
+function heroSprite(pose){var g=hsG,o=LK,b=(pose.legs===2||pose.legs===4)?1:0;g.clearRect(0,0,18,26);
+  function p(c,r,w,h,col){g.fillStyle=col;g.fillRect(3+c,3+r,w,h);}
+  function leg(x,top,len,col,sx){p(x,top,2,len,col);p(sx,top+len,3,1,K.paper);p(sx,top+len+1,3,1,K.ink);}
+  var pd=o.pantsD,pp=o.pants,s=pose.s||0,h=o.hair;
+  switch(pose.legs){case 0:leg(3,14,4,pd,3);leg(7,14,4,pp,7);break;case 1:leg(2,14,4,pd,1);leg(8,14,4,pp,8);break;
+    case 2:leg(4,14,3,pd,4);leg(6,14,3,pp,6);break;case 3:leg(8,14,4,pd,8);leg(2,14,4,pp,1);break;case 4:leg(6,14,3,pd,6);leg(4,14,3,pp,4);break;
+    default:leg(3,14,2,pd,2);leg(7,14,3,pp,8);}
+  if(pose.up===2){p(2,8+b,1,1,o.topD);p(1,7+b,1,1,o.topD);p(0,4+b,1,3,o.topD);p(0,3+b,1,1,o.skin);}
+  else{p(2,8+b,1,2,o.topD);p(2-s,10+b,1,2,o.topD);p(2-s,12+b,1,1,o.skin);}
+  p(3,8+b,6,4,o.top);p(3,12+b,6,1,o.topD);p(5,8+b,2,2,o.inner);
+  if(o.vest){p(3,8+b,2,5,o.vest);p(7,8+b,2,5,o.vest);p(3,10+b,2,1,K.paper);p(7,10+b,2,1,K.paper);}
+  if(o.coat){p(6,10+b,1,1,o.topD);p(5,13+b,2,1,pp);p(3,13+b,2,2,o.top);p(7,13+b,2,2,o.top);p(4,14+b,1,1,o.topD);p(7,14+b,1,1,o.topD);}
+  else p(3,13+b,6,1,pp);
+  if(o.brace){p(4,8+b,1,5,o.brace);p(7,8+b,1,5,o.brace);}
+  var hd=o.hairD||h;
+  p(3,0+b,5,1,h);p(2,1+b,8,2,h);p(2,3+b,2,1,hd);p(4,3+b,6,1,o.skin);p(2,4+b,1,2,hd);p(3,4+b,8,2,o.skin);
+  p(2,1+b,1,2,hd);p(3,2+b,1,1,hd);p(3,0+b,1,1,hd);
+  p(8,4+b,1,1,pose.blink?o.mouth:K.ink);p(3,6+b,7,1,o.skin);p(7,6+b,1,1,o.mouth);p(4,7+b,4,1,o.skin);
+  if(o.style==='messy'){p(3,-1+b,1,1,h);p(5,-1+b,1,1,h);p(7,-1+b,1,1,h);p(8,0+b,1,1,h);p(4,3+b,1,1,h);}
+  if(o.style==='neat'){p(3,0+b,8,1,h);p(3,1+b,8,1,h);p(4,2+b,7,1,h);p(3,0+b,2,1,hd);p(5,-1+b,3,1,hd);p(8,-1+b,2,1,h);p(11,1+b,1,1,hd);p(10,2+b,1,1,hd);}
+  if(o.beard===1){p(3,6+b,4,1,o.stub);p(8,6+b,2,1,o.stub);p(4,7+b,4,1,o.stub);}
+  if(o.beard===2){p(3,6+b,4,1,h);p(8,6+b,2,1,h);p(4,7+b,4,1,h);p(3,5+b,1,1,h);}
+  if(o.grey){p(2,3+b,1,3,K.grey);if(o.beard===2)p(5,7+b,2,1,K.grey);}
+  if(o.hat){p(3,-1+b,6,1,o.hat);p(2,0+b,8,2,o.hat);p(1,2+b,10,1,o.hatD||o.hat);p(4,0+b,1,1,'#FCF2D1');}
+  if(o.glasses){p(5,4+b,3,1,K.tealD);p(9,4+b,1,1,'#C5D2E7');p(10,4+b,1,1,K.tealD);}
+  var hx,hy;
+  if(pose.up){p(9,8+b,1,1,o.top);p(10,7+b,1,1,o.top);p(11,4+b,1,3,o.top);p(11,3+b,1,1,o.skin);hx=11;hy=3+b;}
+  else{p(9,8+b,1,2,o.top);p(9+s,10+b,1,2,o.top);p(9+s,12+b,1,1,o.skin);hx=9+s;hy=12+b;}
+  var tl=o.tool;
+  if(tl==='wrench'){p(hx,hy-3,1,6,'#8C8B8A');p(hx-2,hy,5,1,'#8C8B8A');p(hx,hy-3,1,1,'#C4C4C3');}
+  else if(tl==='scan'){p(hx,hy-1,1,2,K.ink);p(hx,hy-2,3,1,K.ink);p(hx+3,hy-2,1,1,pose.beam?K.red:'#E88F7E');}
+  else if(tl==='laptop'){p(hx,hy-4,2,5,'#AEADAD');p(hx,hy-4,2,1,'#D9D8D8');p(hx+1,hy-3,1,4,'#838281');}
+  else if(tl==='roll'){p(hx,hy-5,1,7,'#829ECB');p(hx+1,hy-6,1,2,'#829ECB');p(hx,hy-5,1,1,'#D5DFEE');}
+  return hsC;}
+function drawHero(c0){
+  /* blink while protected after a hit, faster while out of hearts; never with reduced motion */
+  var hide=state==='play'&&!RM&&(HP.dead?Math.floor(HP.dead/3)%2===1:HP.inv>0&&Math.floor(HP.inv/4)%2===1);
+  if(hide&&HP.shown)HP.blinks++;HP.shown=!hide;if(hide)return;
+  var at=RM?0:tick,legs=P.onGround?(P.walk?1+Math.floor(P.walk/6)%4:0):5;
+  var pose={legs:legs,s:P.walk?[-1,0,1,0][Math.floor(P.walk/6)%4]:0,up:state==='cheer'?2:((!P.onGround&&P.vy<0)?1:0),blink:(at%240)<5,beam:Math.floor(at/8)%2};
+  var img=heroSprite(pose),x=Math.round(P.x)-c0,y=Math.round(P.y);
+  if(P.onGround&&!RM)px(ctx,x+2,y+20,8,1,'rgba(30,28,26,0.18)');
+  if(P.face<0){ctx.save();ctx.translate(x-3+18,y-3);ctx.scale(-1,1);ctx.drawImage(img,0,0);ctx.restore();}else ctx.drawImage(img,x-3,y-3);}
+function drawNpcs(c0){var at=RM?0:tick;
+  L.npcs.forEach(function(n){var q=patrol(n,at),x=q.x,face=q.face,moving=q.moving,sx=x-c0;if(sx<-30||sx>W+30)return;
+    if(n.kind==='forklift'){forklift(sx,face,at);return;}
+    if(n.kind==='robot'){robot(sx,GROUND-8,moving?Math.floor(at/8)%2:0,face,true);return;}
+    var lf=moving?Math.floor(at/8)%2:0,arm=0,af=0;
+    if(n.act==='wave'){face=P.x<x?-1:1;if(Math.abs(P.x-x)<72){arm=1;af=Math.floor(at/10)%2;}}
+    if(n.act==='work'){arm=2;af=Math.floor(at/14)%2;}
+    person(sx,GROUND-13,n,lf,face,arm,af);});}
+var CLOUDS=[[20,32,1],[110,50,0],[200,25,1],[290,44,0],[370,30,1],[440,58,0]];
+function cloud(x,y,big,col){x=Math.round(x);px(ctx,x+5,y,18+big*7,4,col);px(ctx,x,y+4,30+big*10,5,col);px(ctx,x+10,y-4,10,4,col);}
+function drawSmoke(f,c0){var at=RM?0:tick,col=L.pal.smoke||'#F3EDE4';
+  L.chim.forEach(function(ch,ci){if(ch.f!==f)return;var bx=ch.x-(f===1?c0:Math.round(cam*f));if(bx<-20||bx>W+20)return;
+    for(var k=0;k<5;k++){if(RM&&k>2)break;var ph=(at*0.4+k*24+ci*13)%120,y=ch.y-ph*0.33,x=bx+ph*0.12+Math.sin((at+k*30)/16)*1.2,s=1+Math.floor(ph/40);
+      px(ctx,Math.round(x)-1,Math.round(y),s+1,s+1,col);}});}
+function drawBirds(){var n=L.pal.birds||0,at=RM?0:tick,c=L.pal.bird||'#6A6968';
+  for(var i=0;i<n;i++){var x=Math.round(((i*97+at*(0.25+i*0.05)-cam*0.3)%(W+100)+W+100)%(W+100)-50),y=28+((i*37)%50)+Math.round(Math.sin((at+i*40)/30)*2);
+    if(Math.floor((at+i*7)/9)%2){px(ctx,x,y-1,1,1,c);px(ctx,x+1,y,2,1,c);px(ctx,x+3,y-1,1,1,c);}else{px(ctx,x,y+1,1,1,c);px(ctx,x+1,y,2,1,c);px(ctx,x+3,y+1,1,1,c);}}}
+function draw(){var p=L.pal,at=RM?0:tick;
+  ctx.drawImage(skyC,0,0);
+  if(p.stars)for(var s=0;s<18;s++){if((Math.floor(at/12)+s*5)%9<2)px(ctx,(s*53+17)%W,(s*29+9)%120,1,1,K.paper);}
+  var sx=Math.round(p.sunX-cam*0.03);
+  if(p.moon){disc(ctx,sx,p.sunY,10,K.cream);disc(ctx,sx+5,p.sunY-3,9,p.sky[0]);}else disc(ctx,sx,p.sunY,p.sunR,p.sun);
+  var n=L.ruler.length,sp=(RX1-RX0)/(n-1),yi=Math.max(0,Math.min(n-1,Math.floor((P.x+6-RX0)/sp)));text(ctx,L.ruler[yi][1],16,18,p.yr,6);
+  if(p.cloud)CLOUDS.forEach(function(c){var x=((c[0]-cam*0.1-at*0.02)%(W+60)+W+60)%(W+60)-40;cloud(x,c[1],c[2],p.cloud);});
+  var c0=Math.round(cam);
+  ctx.drawImage(farC,Math.round(cam*0.2),0,W,H,0,0,W,H);drawSmoke(0.2,c0);
+  drawBirds();
+  ctx.drawImage(midC,Math.round(cam*0.45),0,W,H,0,0,W,H);
+  ctx.drawImage(worldC,c0,0,W,H,0,0,W,H);drawSmoke(1,c0);
+  L.anim(c0,at);
+  FACTS.forEach(function(f,i){if(got[i])return;var bob=RM?0:Math.round(Math.sin(at/18+i*2)*1.5);ctx.drawImage(ICN[f.icon],f.x-1-c0,f.y-1+bob);});
+  var fx=FLAG_X-c0;px(ctx,fx,GROUND-46,1,44,K.ink);px(ctx,fx-1,GROUND-47,3,1,K.mustardD);
+  for(var col=0;col<17;col++){var off=RM?0:Math.round(Math.sin(at/10-col/3)*(col/12));var h=11-Math.floor(col/3);
+    if(h>0)px(ctx,fx+1+col,GROUND-46+off+Math.floor((11-h)/2),1,h,K.terra);}
+  text(ctx,L.n,fx+3,GROUND-43,K.paper);
+  drawNpcs(c0);drawHaz(c0);
+  if(HINT.t>0&&state==='play'&&!auto&&li===0){var hz0=hazards(at)[0];if(hz0){var hs='JUMP!',hw=tw(hs),hx=Math.round(hz0.x+hz0.w/2-hw/2)-c0,
+    hy=hz0.y-16-(RM?0:Math.abs(Math.round(Math.sin(at/7)*2)));
+    px(ctx,hx-2,hy-2,hw+4,9,K.ink);px(ctx,hx-1,hy-1,hw+2,7,K.paper);text(ctx,hs,hx,hy,K.terraD);
+    px(ctx,hx+Math.floor(hw/2)-1,hy+7,3,1,K.ink);px(ctx,hx+Math.floor(hw/2),hy+8,1,1,K.ink);}}
+  if(L.buddy){var bx=P.x-14*P.face,by=P.y-12;if(RM){B.x=bx;B.y=by;}else{B.x+=(bx-B.x)*0.08;B.y+=(by-B.y)*0.1;}
+    robot(Math.round(B.x)-c0,Math.round(B.y+(RM?0:Math.sin(at/10)*1.5)),Math.floor(at/12)%2,P.face);}
+  drawHero(c0);
+  parts.forEach(function(q){var z=q.s||2;px(ctx,Math.round(q.x)-c0,Math.round(q.y),z,z,q.c);});
+  pops.forEach(function(q){text(ctx,q.s||'+1 FACT',q.x-c0-(q.s?Math.floor(tw(q.s)/2):12),q.y-Math.floor(q.t/3),p.pop||K.terraD);});
+}
+
+/* ---------- UI ---------- */
+var toastT;
+function toast(html){var t=$('toast');t.innerHTML=html;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show');},3200);}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function collect(i){var f=FACTS[i];toast('<b>'+esc(f.title)+'</b> · '+esc(f.text));pops.push({x:f.x+4,y:f.y-4,t:0});
+  if(!RM)for(var k=0;k<10;k++)parts.push({x:f.x+4,y:f.y+4,vx:(Math.random()-0.5)*2.4,vy:-Math.random()*2.6,life:28,c:k%2?K.mustard:K.terra});
+  RUN.facts[li]=Math.max(RUN.facts[li]||0,got.filter(Boolean).length);sndFact(i);updHud();}
+function updHud(){var n=got.filter(Boolean).length;$('factCount').textContent='Facts '+n+'/3';
+  for(var i=0;i<3;i++){$('s'+i).classList.toggle('on',!!got[i]);$('h'+i).classList.toggle('off',i>=HP.n);}
+  $('heartCount').textContent='Hearts '+HP.n+'/3';}
+function updNav(){var nav=$('lvlnav');
+  if(!nav.children.length)LV.forEach(function(v,i){var b=document.createElement('button');b.type='button';b.setAttribute('data-act','lvl');b.setAttribute('data-i',i);
+    b.setAttribute('aria-label','Level '+v.n+', '+v.yrs+', '+v.co);b.innerHTML='<b>'+v.n+'</b><span>'+v.ruler[0][1]+'</span><em>'+esc(v.co)+'</em>';nav.appendChild(b);});
+  Array.prototype.forEach.call(nav.children,function(b,i){b.setAttribute('aria-current',i===li?'true':'false');b.classList.toggle('done',!!done[i]);});
+  var dn=done.filter(Boolean).length;$('navInfo').textContent=dn?dn+' of 0'+LV.length+' levels complete':'Jump to any level';}
+function setOverlay(mode){var t=$('title');
+  if(mode==='start'){t.innerHTML='<div class="k">Career Quest · 8 levels · 2010–2026</div><h2>Risto Rätsep</h2>'+
+    '<p class="role">Operations, Data &amp; Business Systems Architect · Tallinn, Estonia</p>'+
+    '<p class="long">From a tire workshop to factory data: walk through 16 years of work. Collect 3 facts per level and reach each milestone flag, or sit back and watch.</p>'+
+    '<div class="row"><button class="btn primary" id="playBtn" data-act="play">Play</button><button class="btn" id="autoStart" data-act="auto">Watch auto-walk</button></div>'+
+    '<p class="keys"><span class="kb"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> move · <kbd>Space</kbd> jump · dodge machines · stomp bugs · reach the flag</span><span class="touch">Corner buttons: move and jump · dodge machines · stomp bugs · reach the flag</span></p>';}
+  else{var last=li===LV.length-1,n=got.filter(Boolean).length;
+    t.innerHTML='<div class="k">Level '+L.n+' complete · '+L.yrs+'</div><h2>'+esc(L.theme)+'</h2><p class="long">Facts found: '+n+'/3. '+(last?'That was the last level.':'Next: '+esc(LV[li+1].co)+'.')+'</p>'+
+    '<div class="row">'+(last?'<button class="btn primary" data-act="restart">Play from the start</button>':'<button class="btn primary" data-act="next">Next level</button>')+
+    '<button class="btn" data-act="card">Open the card</button><button class="btn" data-act="replay">Replay level</button></div>';}
+  t.classList.remove('hidden');}
+var lastFocus=null;
+function openModal(id){lastFocus=document.activeElement;var m=$(id);m.classList.add('open');
+  var b=Array.prototype.filter.call(m.querySelectorAll('.btn'),function(x){return !x.disabled&&x.offsetParent!==null;})[0];if(b)b.focus();}
+function closeModal(id){$(id).classList.remove('open');if(lastFocus&&lastFocus.focus&&lastFocus.offsetParent!==null)lastFocus.focus();}
+function anyModal(){return !!document.querySelector('.modal.open,.lvlmenu.open');}
+function menuOpen(){return $('lvlmenu').classList.contains('open');}
+function openMenu(){updNav();$('lvlmenu').classList.add('open');$('menuBtn').setAttribute('aria-expanded','true');var c=$('lvlnav').children[li];if(c)c.focus();}
+function closeMenu(back){if(!menuOpen())return;$('lvlmenu').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false');if(back)$('menuBtn').focus();}
+function fillCard(){var c=L.card,last=li===LV.length-1,n=got.filter(Boolean).length;
+  $('cardBig').textContent=L.n;$('cardEyebrow').textContent=(L.secondary?'Secondary · ':'Milestone · ')+L.yrs;
+  $('cardTitle').textContent=L.co;$('cardSub').textContent=c.sub;
+  $('cardFound').textContent='Facts found: '+n+'/3'+(n<3?' — all of them are listed below.':'.');
+  var ul=$('cardList');ul.innerHTML='';c.b.forEach(function(s){var e=document.createElement('li');e.textContent=s;ul.appendChild(e);});
+  var st=$('cardStats');st.innerHTML='';c.s.forEach(function(s){var d=document.createElement('div'),b=document.createElement('b'),sp=document.createElement('span');b.textContent=s[0];sp.textContent=s[1];d.appendChild(b);d.appendChild(sp);st.appendChild(d);});
+  $('card').classList.toggle('last',last);
+  if(last){var r=runStats();$('cardRun').textContent='Your run: Facts found '+r.facts+'/'+r.factsMax+' · Bugs fixed '+r.bugs+' · Hearts lost '+r.lost;}
+  if(last)$('cardNext').textContent=c.next||'That was the last level.';
+  else{var N=LV[li+1];$('cardNext').textContent='Next stop · '+N.ruler[0][1]+' · '+N.co;$('nextBtn').textContent='Level '+N.n+' ▶';}}
+var autoT=null,autoLeft=0;
+function cancelAuto(){if(autoT){clearInterval(autoT);autoT=null;}$('autoNote').classList.remove('on');}
+function openCard(){state='card';done[li]=true;updNav();fillCard();openModal('card');cancelAuto();
+  if(auto&&!RM&&li<LV.length-1){autoLeft=8;var note=$('autoNote');note.classList.add('on');
+    var upd=function(){note.textContent='Auto-walk continues to level '+LV[li+1].n+' in '+autoLeft+' s. Click or press a key to stay here.';};upd();
+    autoT=setInterval(function(){autoLeft--;if(autoLeft<=0){cancelAuto();nextLevel();}else upd();},1000);}}
+function start(withAuto){reset();setAuto(!!withAuto);state='play';$('title').classList.add('hidden');}
+function setAuto(v){auto=v;$('autoBtn').setAttribute('aria-pressed',v?'true':'false');}
+function goLevel(i,withAuto){cancelAuto();closeMenu(false);['card','plain'].forEach(function(id){$(id).classList.remove('open');});loadLevel(i);start(withAuto);
+  if(i>0)toast('<b>Level '+L.n+' · '+L.yrs+'</b> · '+esc(L.theme)+'. '+esc(L.intro));}
+function nextLevel(){if(state!=='card'&&state!=='done')return;if(li<LV.length-1)goLevel(li+1,auto);}
+function act(a,el){
+  if(a==='play')start(false);
+  else if(a==='auto')start(true);
+  else if(a==='next')nextLevel();
+  else if(a==='replay'){cancelAuto();$('card').classList.remove('open');start(false);}
+  else if(a==='restart'){resetRun();goLevel(0,false);}
+  else if(a==='card'){state='card';$('title').classList.add('hidden');openModal('card');}
+  else if(a==='plain'){cancelAuto();$('card').classList.remove('open');openModal('plain');}
+  else if(a==='closeplain'){closeModal('plain');if(state==='card'){state='done';setOverlay('done');}}
+  else if(a==='print')window.print();
+  else if(a==='menu'){if(menuOpen())closeMenu(true);else openMenu();}
+  else if(a==='closemenu')closeMenu(true);
+  else if(a==='lvl'){goLevel(+el.getAttribute('data-i'),false);if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();}}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');
+  if(menuOpen()&&!e.target.closest('#lvlmenu')&&!e.target.closest('#menuBtn'))closeMenu(false);
+  if(b)act(b.getAttribute('data-act'),b);
+  if(state!=='title')wake();});
+$('autoBtn').onclick=function(){if(state!=='play'){if(state==='card'||state==='done'){goLevel(li<LV.length-1&&done[li]?li+1:li,true);return;}start(true);return;}setAuto(!auto);};
+$('card').addEventListener('pointerdown',function(e){if(!e.target.closest('#nextBtn'))cancelAuto();});
+
+var KEYS={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
+window.addEventListener('keydown',function(e){
+  var cardOpen=$('card').classList.contains('open');
+  if(cardOpen&&e.key!=='Enter')cancelAuto();
+  if(e.key==='Escape'){if(menuOpen()){closeMenu(true);return;}if(cardOpen){$('card').classList.remove('open');state='done';setOverlay('done');}
+    else if($('plain').classList.contains('open'))act('closeplain');return;}
+  if(anyModal())return;
+  var bodyFocus=document.activeElement===document.body||document.activeElement===null;
+  if(state==='title'&&(e.code==='Enter'||e.code==='Space')&&bodyFocus){e.preventDefault();start(false);return;}
+  if(state==='done'&&e.code==='Enter'&&bodyFocus){e.preventDefault();if(li<LV.length-1)nextLevel();else act('restart');return;}
+  if(state!=='play')return;
+  if(KEYS[e.code]){inp[KEYS[e.code]]=true;if(auto)setAuto(false);e.preventDefault();}
+  if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){if(!e.repeat)jump();e.preventDefault();}
+});
+window.addEventListener('keyup',function(e){if(KEYS[e.code])inp[KEYS[e.code]]=false;});
+function hold(id,key){var b=$(id);
+  b.addEventListener('pointerdown',function(e){e.preventDefault();b.classList.add('held');if(state==='title')start(false);if(state!=='play')return;
+    if(key==='j')jump();else{inp[key]=true;if(auto)setAuto(false);}});
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,function(){b.classList.remove('held');if(key!=='j')inp[key]=false;});});}
+hold('tl','l');hold('tr','r');hold('tj','j');
+
+/* ---------- sound: Web Audio only (no files). A quiet warm chord pad per level, a marimba note per fact,
+   an arpeggio at the flag. The AudioContext is created only on a real user gesture after Play / Watch. ---------- */
+var MUS=[ /* two pad chords (a, b) and a pentatonic scale (s) per level, MIDI note numbers */
+  {a:[48,55,59,64],b:[53,57,60,64],s:[72,74,76,79,81,84]},{a:[50,57,61,64],b:[55,59,62,64],s:[74,76,78,81,83,86]},
+  {a:[45,55,60,64],b:[41,57,60,64],s:[69,72,74,76,79,81]},{a:[52,55,59,66],b:[48,55,59,64],s:[71,74,76,79,81,83]},
+  {a:[53,57,60,64],b:[50,57,60,64],s:[72,74,77,79,81,84]},{a:[46,53,57,62],b:[43,53,58,62],s:[70,72,74,77,79,82]},
+  {a:[43,54,59,62],b:[40,55,59,62],s:[67,69,71,74,76,79]},{a:[49,56,59,63],b:[45,56,61,64],s:[73,76,78,80,83,85]}];
+var SND={ctx:null,n:null,on:true,failed:false,notes:0,chirps:0,chord:0,groups:[],timer:null,offT:null};
+try{if(window.localStorage.getItem('cq-sound')==='0')SND.on=false;}catch(e){}
+function noop(){}
+function quiet(pr){if(pr&&typeof pr.catch==='function')pr.catch(noop);}
+function hz(m){return 440*Math.pow(2,(m-69)/12);}
+function sndBuild(c){var n={},s;
+  n.master=c.createGain();n.master.gain.value=0.0001;
+  n.comp=c.createDynamicsCompressor();n.comp.threshold.value=-20;n.comp.knee.value=12;n.comp.ratio.value=3;n.comp.attack.value=0.01;n.comp.release.value=0.25;
+  n.an=c.createAnalyser();n.an.fftSize=2048;
+  n.master.connect(n.comp);n.comp.connect(n.an);n.an.connect(c.destination);
+  n.dly=c.createDelay(1);n.dly.delayTime.value=0.24;n.fb=c.createGain();n.fb.gain.value=0.28;
+  n.dlp=c.createBiquadFilter();n.dlp.type='lowpass';n.dlp.frequency.value=2200;
+  n.dly.connect(n.dlp);n.dlp.connect(n.fb);n.fb.connect(n.dly);n.dlp.connect(n.master);
+  n.lp=c.createBiquadFilter();n.lp.type='lowpass';n.lp.frequency.value=800;n.lp.Q.value=0.6;
+  n.pad=c.createGain();n.pad.gain.value=0.0001;n.lp.connect(n.pad);n.pad.connect(n.master);
+  s=c.createGain();s.gain.value=0.18;n.pad.connect(s);s.connect(n.dly);
+  n.lfo=c.createOscillator();n.lfo.frequency.value=0.07;s=c.createGain();s.gain.value=180;n.lfo.connect(s);s.connect(n.lp.frequency);n.lfo.start();
+  n.mar=c.createGain();n.mar.connect(n.master);s=c.createGain();s.gain.value=0.3;n.mar.connect(s);s.connect(n.dly);
+  return n;}
+function sndChords(i){var c=SND.ctx,t=c.currentTime,m=MUS[i%MUS.length];
+  SND.groups.forEach(function(g){g.g.gain.cancelScheduledValues(t);g.g.gain.setTargetAtTime(0,t,0.4);g.o.forEach(function(o){o.stop(t+3);});});
+  SND.groups=[m.a,m.b].map(function(ch){var g=c.createGain(),os=[];g.gain.value=0;g.connect(SND.n.lp);
+    ch.forEach(function(note){[-5,5].forEach(function(d){var o=c.createOscillator();o.type='triangle';o.frequency.value=hz(note);o.detune.value=d;o.connect(g);o.start(t);os.push(o);});});
+    return {g:g,o:os};});
+  SND.chord=0;SND.groups[0].g.gain.setTargetAtTime(1,t,0.8);}
+function sndSwap(){if(!SND.ctx||SND.groups.length<2)return;var t=SND.ctx.currentTime;SND.chord=1-SND.chord;
+  SND.groups.forEach(function(g,k){g.g.gain.cancelScheduledValues(t);g.g.gain.setTargetAtTime(k===SND.chord?1:0,t,1.2);});}
+function sndVol(){if(!SND.ctx)return;var c=SND.ctx,t=c.currentTime,mg=SND.n.master.gain,pg=SND.n.pad.gain;
+  mg.cancelScheduledValues(t);mg.setTargetAtTime(SND.on?0.9:0.0001,t,SND.on?0.25:0.1);
+  pg.cancelScheduledValues(t);pg.setTargetAtTime(SND.on?0.008:0.0001,t,0.6);
+  clearTimeout(SND.offT);
+  if(SND.on){if(c.state==='suspended'&&!document.hidden)quiet(c.resume());}
+  else SND.offT=setTimeout(function(){if(!SND.on&&SND.ctx)quiet(SND.ctx.suspend());},600);}
+function wake(){
+  if(SND.ctx){if(SND.on&&SND.ctx.state==='suspended'&&!document.hidden)quiet(SND.ctx.resume());return;}
+  if(!SND.on||SND.failed)return;
+  var UA=navigator.userActivation;if(UA&&!UA.isActive)return;
+  var AC=window.AudioContext||window.webkitAudioContext;if(typeof AC!=='function'){SND.failed=true;return;}
+  var c=null;
+  try{c=new AC();SND.n=sndBuild(c);}catch(e){SND.failed=true;SND.n=null;if(c&&c.close)try{quiet(c.close());}catch(e2){}return;}
+  SND.ctx=c;if(c.resume)quiet(c.resume());
+  sndChords(li);sndVol();SND.timer=setInterval(sndSwap,9000);}
+function sndReady(){return !!(SND.ctx&&SND.on&&SND.ctx.state==='running');}
+function sndNote(m,t,dur,vol){var c=SND.ctx,f=hz(m),g=c.createGain(),g2=c.createGain(),o=c.createOscillator(),o2=c.createOscillator();
+  o.type='sine';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*4;
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.006);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  g2.gain.setValueAtTime(0.0001,t);g2.gain.exponentialRampToValueAtTime(vol*0.12,t+0.004);g2.gain.exponentialRampToValueAtTime(0.0001,t+dur*0.3);
+  o.connect(g);o2.connect(g2);g.connect(SND.n.mar);g2.connect(SND.n.mar);o.start(t);o2.start(t);o.stop(t+dur+0.05);o2.stop(t+dur+0.05);SND.notes++;}
+function sndFact(i){if(!sndReady())return;var s=MUS[li%MUS.length].s,t=SND.ctx.currentTime+0.01;sndNote(s[i],t,0.6,0.1);sndNote(s[i+2],t+0.11,0.6,0.08);}
+function sndFlag(){if(!sndReady())return;var s=MUS[li%MUS.length].s,t=SND.ctx.currentTime+0.01;
+  [0,1,2,3,5].forEach(function(k,j){sndNote(s[k],t+j*0.12,j===4?1.1:0.6,0.07+j*0.006);});}
+function sndHurt(){if(!sndReady())return;var s=MUS[li%MUS.length].s,t=SND.ctx.currentTime+0.01;sndNote(s[0]-24,t,0.25,0.12);sndNote(s[0]-29,t+0.09,0.35,0.1);}
+function sndStomp(){if(!sndReady())return;var s=MUS[li%MUS.length].s,t=SND.ctx.currentTime+0.01;sndNote(s[1],t,0.16,0.09);sndNote(s[4],t+0.06,0.3,0.08);}
+/* a bird chirp: 2-3 short high notes (about 2-4 kHz), each a quick pitch glide of about 60 ms, quieter than the chord pad */
+var CHIRP_VOL=0.02;
+function sndChirp(){if(!sndReady())return;var c=SND.ctx,t=c.currentTime+0.01,n=2+Math.floor(Math.random()*2),f0=2100+Math.random()*500;
+  for(var k=0;k<n;k++){var o=c.createOscillator(),g=c.createGain(),a=t+k*0.085,f=f0*(1+k*0.05);
+    o.type='sine';o.frequency.setValueAtTime(f,a);o.frequency.exponentialRampToValueAtTime(f*1.35,a+0.035);o.frequency.exponentialRampToValueAtTime(f*1.1,a+0.06);
+    g.gain.setValueAtTime(0.0001,a);g.gain.exponentialRampToValueAtTime(CHIRP_VOL,a+0.008);g.gain.exponentialRampToValueAtTime(0.0001,a+0.06);
+    o.connect(g);g.connect(SND.n.mar);o.start(a);o.stop(a+0.08);}
+  SND.chirps++;}
+function sndLevel(){if(!SND.ctx||!SND.n.an.getFloatTimeDomainData)return {rms:null,peak:null};
+  var a=new Float32Array(SND.n.an.fftSize),s=0,pk=0;SND.n.an.getFloatTimeDomainData(a);
+  for(var i=0;i<a.length;i++){s+=a[i]*a[i];pk=Math.max(pk,Math.abs(a[i]));}
+  function db(v){return v>0?Math.round(200*Math.log(v)/Math.LN10)/10:-200;}
+  return {rms:db(Math.sqrt(s/a.length)),peak:db(pk)};}
+function sndBtn(){var b=$('soundBtn');b.setAttribute('aria-pressed',SND.on?'true':'false');b.title=SND.on?'Sound: on':'Sound: off';}
+function setSound(v){SND.on=!!v;try{window.localStorage.setItem('cq-sound',SND.on?'1':'0');}catch(e){}sndBtn();sndVol();}
+$('soundBtn').onclick=function(){setSound(!SND.on);};
+sndBtn();
+window.addEventListener('keydown',function(e){if(state!=='title'&&e.key!=='Escape')wake();});
+document.addEventListener('pointerup',function(){if(state!=='title')wake();});
+document.addEventListener('visibilitychange',function(){if(!SND.ctx)return;
+  if(document.hidden)quiet(SND.ctx.suspend());else if(SND.on)quiet(SND.ctx.resume());});
+
+loadLevel(0);setOverlay('start');
+if(RM){document.body.classList.add('rm');openModal('plain');}
+var acc=0,last=performance.now();
+function loop(now){var dt=Math.min(100,now-last);last=now;
+  var playing=(state==='play'||state==='cheer')&&!anyModal();
+  if(playing||!RM){acc+=dt;while(acc>=1000/60){if(playing)for(var k=0;k<SPEED;k++){if(state==='play'||state==='cheer')step();}tick++;acc-=1000/60;}}else acc=0;
+  draw();requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+window.__cq={state:function(){return state;},player:function(){return {x:P.x,y:P.y,vy:P.vy};},got:function(){return got.slice();},
+  level:function(){return li;},levels:function(){return LV.length;},auto:function(){return auto;},speed:function(n){SPEED=Math.max(1,Math.min(8,n|0));},
+  view:function(){return {w:W,h:H,ground:GROUND,cam:cam,cw:cv.width,ch:cv.height,yearEnd:16+tw('2010')*6,flagX:FLAG_X};},
+  hp:function(){return {n:HP.n,max:3,inv:HP.inv,kb:HP.kb,dead:HP.dead,hits:HP.hits,autoTouch:HP.autoTouch,blinks:HP.blinks,shown:HP.shown};},
+  hazards:function(){return hazards(RM?0:tick).map(function(h){return {kind:h.kind,x:h.x,y:h.y,w:h.w,h:h.h};});},
+  place:function(x,y){P.x=x;P.vx=0;P.vy=0;P.coyote=0;P.walk=0;if(y===undefined){P.y=GROUND-HB.h;P.onGround=true;}else{P.y=y;P.onGround=false;}
+    cam=Math.max(0,Math.min(WORLD-W,P.x-140));},
+  bugsFixed:function(){return runStats().bugs;},run:function(){return runStats();},hint:function(){return {n:HINT.n,t:HINT.t};},
+  facts:function(){return FACTS.map(function(f){return {x:f.x,y:f.y};});},
+  people:function(){return L.npcs.filter(function(n){return !n.kind;}).map(function(n){return patrol(n,RM?0:tick).x;});},
+  sound:function(){var lv=sndLevel();return {ctx:SND.ctx?SND.ctx.state:(SND.failed?'blocked':'none'),on:SND.on,notes:SND.notes,chirps:SND.chirps,rms:lv.rms,peak:lv.peak};}};
+})();
+</script>
+</body>
+</html>
